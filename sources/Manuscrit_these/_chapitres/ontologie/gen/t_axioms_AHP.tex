@@ -1,0 +1,22 @@
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+\textbf{Classe source} & \textbf{Type} & \textbf{Propriété} & \textbf{Classe ou type cible} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Classe source} & \textbf{Type} & \textbf{Propriété} & \textbf{Classe ou type cible} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{AHPComparison\allowbreak{}Matrix} & $\exists$ & \texttt{has\allowbreak{}Pairwise\allowbreak{}Comparison} & \texttt{AHPPairwise\allowbreak{}Comparison} \\
+\texttt{AHPConsistency\allowbreak{}Check} & $\exists$ & \texttt{has\allowbreak{}Consistency\allowbreak{}Ratio} & \texttt{decimal} \\
+\texttt{AHPDecision\allowbreak{}Problem} & $\exists$ & \texttt{has\allowbreak{}Alternative} & \texttt{AHPAlternative} \\
+\texttt{AHPDecision\allowbreak{}Problem} & $\exists$ & \texttt{has\allowbreak{}Criterion} & \texttt{AHPCriterion} \\
+\texttt{AHPDecision\allowbreak{}Problem} & $\exists$ & \texttt{has\allowbreak{}Decision\allowbreak{}Goal} & \texttt{AHPDecision\allowbreak{}Goal} \\
+\texttt{AHPDecision\allowbreak{}Result} & $\exists$ & \texttt{decision\allowbreak{}Made\allowbreak{}By\allowbreak{}Agent} & \texttt{agent:\allowbreak{}Holon\allowbreak{}Agent} \\
+\texttt{AHPDecision\allowbreak{}Result} & $\exists$ & \texttt{selects\allowbreak{}Alternative} & \texttt{AHPAlternative} \\
+\end{longtable}
+}

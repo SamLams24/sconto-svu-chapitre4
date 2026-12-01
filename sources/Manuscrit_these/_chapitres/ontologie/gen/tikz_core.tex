@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,align=center,font=\small,inner sep=5pt,text width=6.4cm},
+  arr/.style={-{Stealth[length=2.6mm]},thick,blue!50!black},
+  lab/.style={font=\footnotesize,fill=white,inner sep=1pt}]
+\node[box,fill=ontogray] (S) at (0,0) {\textbf{Fondation SCONTO}\\ \footnotesize SCOPRO, SCOME, SCOBE};
+\node[box,fill=ontoblue,text width=4cm] (P) at (-7.4,-2.7) {\textbf{Positionnement}\\ \footnotesize module A\\ \footnotesize vers la fondation : 1};
+\node[box,fill=ontoblue] (C) at (0,-3.0) {\textbf{Contexte organisationnel et opérationnel}\\ \footnotesize modules B, C, D, E, F\\ \footnotesize vers la fondation : 5};
+\node[box,fill=ontogreen] (O) at (0,-6.2) {\textbf{Observation et mesure}\\ \footnotesize modules G, H\\ \footnotesize vers la fondation : 3};
+\node[box,fill=ontoorange] (U) at (0,-9.4) {\textbf{Unification et référence de performance}\\ \footnotesize modules I, J\\ \footnotesize vers la fondation : 10};
+\node[box,fill=ontoyellow] (K) at (0,-12.6) {\textbf{Individus d'agrégation}\\ \footnotesize modules K, L (instances de la couche pivot)};
+\draw[arr] (P.east) -- node[lab,above]{1} (P.east -| S.west) -- (S.west);
+\draw[arr] (C.north) -- node[lab]{5} (S.south);
+\draw[arr] ([xshift=-1.2cm]O.north) -- node[lab]{24} ([xshift=-1.2cm]C.south);
+\draw[arr] ([xshift=1.2cm]C.south) -- node[lab]{2} ([xshift=1.2cm]O.north);
+\draw[arr] (U.north) -- node[lab]{6} (O.south);
+\draw[arr] (U.east) -- ++(1.2,0) |- node[lab,pos=0.25]{10} (C.east);
+\draw[arr] (K.north) -- node[lab]{52} (U.south);
+\end{tikzpicture}

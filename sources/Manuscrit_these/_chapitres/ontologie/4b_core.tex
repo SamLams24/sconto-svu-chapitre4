@@ -1,0 +1,278 @@
+\section{Le Core : noyau d'unification SCOR-VSM}
+\label{sec:core}
+
+Le Core formalise une chaîne d'unification qui relie, de bout en bout, une observation opérationnelle à la performance de référence du cadre SCOR~\citep{ascm_scor_ds}. Un événement brut (\cn{RawEvent}), produit par une entité observable, alimente des indicateurs VSM (\cn{VSMIndicator}) rattachés à un contexte d'observation (\cn{ObservationContext}). Une micro-activité (\cn{MicroActivity}) est associée à ces indicateurs et au processus SCOR de niveau~3 qu'elle instancie (\cn{mapsToSCORN3}). Des règles de correspondance, de normalisation et d'agrégation (\cn{MappingRule}) en déduisent des métriques SCOR (\cn{SCORMetric}), puis des attributs de performance et un indice global. Cette chaîne est portée par le module J (section~\ref{sec:core-J}) et illustrée par l'exemple de la section~\ref{sec:regles-exemple} ; les autres modules décrivent les objets qu'elle mobilise : couches, acteurs, équipements, lieux de stockage, systèmes d'information, ressources, produits, ordres, événements et référentiel SCOR.
+
+\subsection{Présentation générale et organisation en modules}
+\label{sec:core-general}
+
+Le Core (version~4.3.1) est le noyau de SCONTO-SVU. Il comprend 131~classes, 61~propriétés d'objet, 39~propriétés de données et 79~individus (tableau~\ref{tab:stats}). Plusieurs de ses classes racines (\cn{ArchitectureLayer}, \cn{SupplyChainNetwork}, \cn{ObservableEntity}, \cn{WorkOrder}, \cn{RawEvent}, \cn{VSMIndicator}, \cn{ObservationContext}, \cn{MicroActivity}, \cn{MappingRule}, entre autres) sont des sous-classes de \texttt{scopro:SC\_Entity}, la classe générique de SCONTO : le Core étend ainsi le socle SCONTO sans le redéfinir. Il ne déclare aucune restriction OWL ; sa sémantique repose sur la hiérarchie de classes et sur les domaines et portées de ses propriétés.
+
+Le Core est organisé en douze modules, de A à L, représentés chacun par une vue interne. Dix d'entre eux décrivent des classes ; les modules K et L présentent des individus et relèvent de l'instanciation (ABox) de la couche pivot. Le tableau~\ref{tab:over-core} indique pour chaque module son titre, sa vue, les éléments représentés et le nombre d'associations (A), de généralisations (G) et d'instanciations (I). Les modules se regroupent en quatre ensembles de lecture, auxquels s'ajoute l'ensemble des individus : le positionnement architectural (module~A), le contexte organisationnel et opérationnel (modules B à F), l'observation et la mesure (modules G et H) et l'unification et la référence de performance (modules I et J). Ces ensembles constituent une organisation de présentation et ne sont pas des couches supplémentaires du SVU Framework : les couches décrivent des traitements, les modules organisent des connaissances.
+
+\tabcap{Modules du Core : éléments représentés et effectifs (A : associations, G : généralisations, I : instanciations)}{tab:over-core}
+\input{_chapitres/ontologie/gen/t_over_Core}
+
+Le tableau~\ref{tab:coredeps} donne le nombre de liens (associations, généralisations et instanciations) entre les modules et avec la fondation SCONTO ; la figure~\ref{fig:core-ensembles} les agrège par ensemble. L'ensemble d'observation (modules G et H) mobilise principalement le contexte opérationnel (24~liens) : un événement ou un indicateur n'a de sens que rapporté à un acteur, un équipement, un lieu de stockage, un produit ou un ordre. L'ensemble d'unification (modules I et J) s'appuie sur le contexte (10~liens) et sur l'observation (6~liens), ces dépendances étant concentrées dans le module J. Les modules d'individus K et L dépendent uniquement de la couche pivot (52~liens).
+
+\needspace{22\baselineskip}
+\tabcap{Liens entre modules du Core : associations, généralisations et instanciations du module en ligne vers le module en colonne (\og Fond.\fg{} : fondation SCONTO)}{tab:coredeps}
+\input{_chapitres/ontologie/gen/t_coredeps}
+
+\begin{figure}[htbp]
+\centering
+\input{_chapitres/ontologie/gen/tikz_core}
+\caption{Dépendances entre ensembles de modules du Core. Les nombres indiquent les liens (associations, généralisations et instanciations) d'un ensemble vers un autre ; chaque nœud rappelle ses liens vers la fondation SCONTO.}
+\label{fig:core-ensembles}
+\end{figure}
+
+La couche pivot est représentée par la classe \cn{SVMLLayer}. Elle assure la correspondance entre les représentations VSM et SCOR ; le SVU Framework la désigne par le nom de \emph{SVU Layer} (chapitre~\ref{chap:svu}).
+
+\subsection{Module A : couches architecturales}
+\label{sec:core-A}
+
+Le module A formalise le positionnement fonctionnel des objets représentés. La classe \cn{ArchitectureLayer} est spécialisée en quatre couches : \cn{OperationalDataLayer}, \cn{VSMLayer}, \cn{SVMLLayer} et \cn{SCORReferenceLayer}. La relation \cn{belongsToLayer} relie toute entité SCONTO (\texttt{scopro:SC\_Entity}) à une couche, avec des multiplicités conceptuelles de $0..*$ aux deux extrémités. Ce module ne modélise pas les objets métier : il situe un événement, un indicateur, une règle ou une métrique dans l'architecture du cadre, sans en faire une sous-classe de la couche. La figure~\ref{fig:v1-1} donne la vue.
+
+\input{_chapitres/ontologie/gen/fig_1_1}
+
+
+\subsection{Module B : chaîne logistique et acteurs}
+\label{sec:core-B}
+
+Le module B représente la chaîne comme un réseau d'acteurs. \cn{SupplyChainNetwork} désigne le réseau étudié et \cn{SupplyChainActor} les entités qui y participent ; cinq spécialisations précisent la nature des acteurs : \cn{Supplier}, \cn{FocalCompany}, \cn{CustomerActor}, \cn{LogisticsProvider} et \cn{SubsidiaryActor}. Les relations \cn{hasActor} (et son inverse \cn{participatesInNetwork}) rattachent les acteurs à un réseau, \cn{upstreamOf} et \cn{downstreamOf} les ordonnent le long du flux, et \cn{ownsEquipment} (inverse \cn{operatedByActor}) leur associe des équipements. Le module est aussi le point de rattachement d'objets d'autres modules : un événement brut (\cn{relatedToActor}), un contexte d'observation (\cn{observedActor}), une micro-activité (\cn{performedForActor}) et une règle de correspondance (\cn{appliesToActor}) désignent chacun un acteur. Cette organisation évite de confondre les données de plusieurs partenaires dans une représentation indifférenciée de l'entreprise focale (figure~\ref{fig:v1-2}).
+
+\input{_chapitres/ontologie/gen/fig_1_2}
+
+
+\subsection{Module C : structure opérationnelle générique}
+\label{sec:core-C}
+
+Le module C porte la structure physique et organisationnelle. \cn{ObservableEntity} regroupe ce qui peut produire ou porter des observations et se spécialise en \cn{PhysicalEntity}, \cn{InformationSystem}, \cn{HumanResource} et \cn{MaterialEntity}. \cn{EquipmentElement}, sous-classe de \cn{PhysicalEntity}, est le concept générique des éléments physiques ; ses spécialisations couvrent \cn{EnterpriseUnit}, \cn{Site}, \cn{Area}, \cn{Workshop}, \cn{ProductionLine}, \cn{WorkCenter}, \cn{WorkCell}, \cn{Workstation}, \cn{Machine}, \cn{Tooling} et \cn{Sensor}. L'instanciation retient les éléments adaptés à la granularité du cas étudié : tous les niveaux ne sont pas présents dans toutes les entreprises. La composition entre équipements est portée par \cn{hasSubEquipment} et \cn{isSubEquipmentOf} ($0..1$ vers $0..*$), distincte de la hiérarchie de classes : une machine peut être située dans un poste appartenant à une ligne sans que \cn{Machine} soit une sous-classe de \cn{Workstation} ou de \cn{ProductionLine}. Le module relie par ailleurs les systèmes d'information aux entités observables (\cn{receivesDataFrom}, \cn{sendsInstructionTo}) et à leurs rôles (\cn{hasInformationFlowRole}) (figure~\ref{fig:v1-3}).
+
+\input{_chapitres/ontologie/gen/fig_1_3}
+
+
+\subsection{Module D : stockage, en-cours et flux matière}
+\label{sec:core-D}
+
+Le module D représente les lieux où matières, composants et produits sont conservés ou mis en attente. \cn{StorageEntity}, sous-classe de \cn{PhysicalEntity}, est spécialisée en \cn{Warehouse}, \cn{StorageZone}, \cn{StorageUnit}, \cn{Buffer}, \cn{Supermarket} et \cn{FIFOLane} ; \cn{Buffer} se précise en \cn{InputBuffer} et \cn{OutputBuffer}. La position d'un lieu dans le flux est exprimée par \cn{locatedBefore}, \cn{locatedAfter}, \cn{locatedBetweenUpstream} et \cn{locatedBetweenDownstream}, qui le relient aux éléments d'équipement, et son contenu par \cn{storesMaterial}. Les événements bruts (\cn{relatedToStorage}), les contextes d'observation (\cn{observedStorage}) et les indicateurs de flux (\cn{measuredAtStorage}) se rattachent à ces lieux : les valeurs des indicateurs d'encours ou de niveau de stock restent déterminées par les observations, la seule présence d'un objet de stockage ne les fournit pas (figure~\ref{fig:v1-4}).
+
+\input{_chapitres/ontologie/gen/fig_1_4}
+
+
+\subsection{Module E : systèmes d'information et rôles informationnels}
+\label{sec:core-E}
+
+Le module E distingue l'identité d'un système d'information de son rôle dans la chaîne informationnelle. Quatre systèmes sont spécialisés à partir d'\cn{InformationSystem} : \cn{MES}, \cn{ERP}, \cn{WMS} et \cn{APS}. La classe \cn{InformationFlowRole}, sous-classe de \texttt{scopro:SC\_Entity}, regroupe les fonctions mobilisées : \cn{DataAcquisitionRole}, \cn{ExecutionControlRole}, \cn{PlanningRole} et \cn{InventoryManagementRole}. L'unique relation du module, \cn{hasInformationFlowRole}, associe un système à ses rôles avec des multiplicités $0..*$. Ce module permet de rattacher une information à sa source numérique et à sa fonction (figure~\ref{fig:v1-5}).
+
+\input{_chapitres/ontologie/gen/fig_1_5}
+
+
+\subsection{Module F : ressources humaines, produits et ordres}
+\label{sec:core-F}
+
+Le module F précise les entités mobilisées par les activités. Les ressources humaines se spécialisent en \cn{Operator}, \cn{Supervisor} et \cn{MaintenanceTechnician}. Les matières sont décrites par \cn{Product} (avec \cn{FinishedProduct}), \cn{RawMaterial}, \cn{Component}, \cn{SemiFinishedProduct} et \cn{MaterialLot}. Les ordres forment une famille distincte : \cn{WorkOrder} est spécialisée en \cn{ProductionOrder}, \cn{PurchaseOrder} et \cn{CustomerOrder}. Cette séparation évite de confondre l'objet matériel transformé avec l'ordre qui organise son traitement. Un ordre se rattache à un produit (\cn{concernsProduct}), et les événements, contextes d'observation et micro-activités se rattachent à un ordre ou à un produit (\cn{relatedToWorkOrder}, \cn{observedWorkOrder}, \cn{observedProduct}, \cn{relatesToWorkOrder}) (figure~\ref{fig:v1-6}).
+
+\input{_chapitres/ontologie/gen/fig_1_6}
+
+
+\subsection{Module G : événements bruts et observations}
+\label{sec:core-G}
+
+Le module G formalise les traces élémentaires. \cn{RawEvent} représente un événement horodaté (début ou fin de cycle, panne, défaut détecté, entrée ou sortie d'un buffer) et \cn{EventSource} désigne ce qui le produit ; \cn{EventSource} est une sous-classe d'\cn{ObservableEntity}. Une entité observable génère un événement (\cn{generatesEvent}, inverse \cn{generatedBy}, avec une source par événement : multiplicité $1$ vers $0..*$). L'événement est rattaché à son contexte par des relations vers l'acteur, l'équipement, le lieu de stockage et l'ordre concernés, et alimente le module suivant par \cn{producesIndicator} (inverse \cn{computedFromEvent}). Une micro-activité est déclenchée par un événement (\cn{triggeredBy}). À ce stade, l'événement est une trace, non une mesure agrégée (figure~\ref{fig:v1-7}).
+
+\input{_chapitres/ontologie/gen/fig_1_7}
+
+
+\subsection{Module H : indicateurs VSM et contexte d'observation}
+\label{sec:core-H}
+
+Le module H organise les indicateurs opérationnels par famille. \cn{VSMIndicator} se spécialise en indicateurs de temps (\cn{TimeIndicator} : \cn{CycleTime}, \cn{ProcessingTime}, \cn{WaitingTime}, \cn{LeadTime}, \cn{ChangeoverTime}, \cn{SetupTime}, \cn{AvailableTime}, \cn{IdleTime}, \cn{TransportationTime}, \cn{TaktTime}, \cn{UptimeIndicator}, \cn{DowntimeIndicator}), de flux (\cn{FlowIndicator} : \cn{WorkInProcess}, \cn{InventoryLevel}, \cn{BatchSize}, \cn{Throughput}, \cn{VANVARatio}), de qualité (\cn{QualityIndicator} : \cn{Yield}, \cn{ScrapRate}, \cn{DefectRate}, \cn{ReworkRate}, \cn{OnTimeDelivery}), de capacité (\cn{CapacityIndicator} : \cn{Availability}, \cn{MachinePerformance}, \cn{OverallEquipmentEffectiveness}, \cn{NominalCapacity}), de fiabilité (\cn{ReliabilityIndicator} : \cn{MTBF}, \cn{MTTR}) et de coût (\cn{CostIndicator} : \cn{UnitCost}). La classe \cn{ObservationContext} précise les conditions d'interprétation d'une mesure : acteur, entité observable, équipement, lieu de stockage, produit et ordre de travail (\cn{observedActor}, \cn{observedEntity}, \cn{observedEquipment}, \cn{observedStorage}, \cn{observedProduct}, \cn{observedWorkOrder}), l'indicateur renvoyant à son contexte par \cn{hasObservationContext}. Le module distingue ainsi la valeur d'un indicateur de son contexte, et ne suppose pas que deux mesures de même nom soient comparables (figure~\ref{fig:v1-8}).
+
+\input{_chapitres/ontologie/gen/fig_1_8}
+
+
+\subsection{Module I : référentiel SCOR et métriques}
+\label{sec:core-I}
+
+Le module I formalise la structure processuelle et métrique du référentiel. \cn{SCORProcess} est spécialisée en \cn{SCORLevel1Process}, \cn{SCORLevel2Process} et \cn{SCORLevel3Process}, alignées sur des classes de SCOPRO : \cn{SCORProcess} sur \texttt{scopro:Process}, \cn{SCORLevel1Process} sur \texttt{scopro:Business\_Process}, \cn{SCORLevel3Process} sur l'union de \texttt{scopro:Process\_Element} et \texttt{scopro:Task}. Les attributs de performance \cn{Reliability}, \cn{Responsiveness}, \cn{Agility}, \cn{Cost} et \cn{AssetManagement} sont des sous-classes de \cn{SCORPerformanceAttribute}. Les métriques sont hiérarchisées : \cn{SCORMetricN3} spécialise \cn{SCORMetric}, tandis que \cn{SCORMetricN2} et \cn{SCORMetricN1} spécialisent \cn{SCORCompositeMetric}, alignée sur \texttt{scome:Composite\_Metric}. Les relations \cn{aggregatesTo} ($N3$ vers $N2$, $N2$ vers $N1$) et \cn{isAggregatedInto} portent l'agrégation hiérarchique ; \cn{belongsToPerformanceAttribute}, \cn{isMetricOfProcess} et \cn{producesEvaluation} rattachent les métriques à un attribut, à un processus et à une évaluation (\cn{SCORPerformanceEvaluation}, alignée sur \texttt{scobe:Benchmarking\_Project}). La couche pivot se raccorde au référentiel par \cn{mapsToSCORN3} et \cn{feedsSCORMetric}. Les valeurs et les formules de calcul ne sont pas portées par l'ontologie (figure~\ref{fig:v1-9}).
+
+\input{_chapitres/ontologie/gen/fig_1_9}
+
+
+\subsection{Module J : couche pivot SVML}
+\label{sec:core-J}
+
+Le module J est la contribution centrale du Core : il relie les observations VSM au référentiel SCOR. \cn{MicroActivity} décrit les opérations propres à un contexte industriel (remplissage, usinage, contrôle, préparation de commande) ; elle est configurable et ne constitue pas un niveau~4 SCOR universel. Ses relations la rattachent à l'événement déclencheur (\cn{triggeredBy}), à l'équipement (\cn{executedAt}), à la ressource humaine (\cn{executedByResource}), à l'acteur (\cn{performedForActor}), à l'ordre (\cn{relatesToWorkOrder}), aux indicateurs qui la caractérisent (\cn{measuredBy}), au processus de niveau~3 (\cn{mapsToSCORN3}) et à la métrique qu'elle alimente (\cn{feedsSCORMetric}). \cn{MappingRule} regroupe les règles d'unification, spécialisées en \cn{CorrespondenceRule}, \cn{NormalizationRule} et \cn{AggregationRule}, reliées à la micro-activité par \cn{governedBy}. \cn{AggregationRule} utilise une \cn{AggregationFunction} (\cn{usesFunction}), agrège des indicateurs (\cn{aggregatesIndicator}), produit des métriques (\cn{producesMetric}) et opère d'un périmètre à un autre (\cn{aggregatesFromScope}, \cn{aggregatesToScope}), les périmètres \cn{AggregationScope} se spécialisant en \cn{MachineScope}, \cn{WorkstationScope}, \cn{LineScope}, \cn{WorkshopScope}, \cn{ActorScope}, \cn{SupplyChainScope} et \cn{StorageScope}. \cn{NormalizationRule} utilise une \cn{NormalizationMethod} (\cn{usesNormalizationMethod}). Le contexte d'observation situe la mesure d'origine ; le périmètre d'agrégation précise l'étendue de sa consolidation. L'ontologie représente les données nécessaires aux transformations ; leur exécution numérique relève du SVU Framework (figure~\ref{fig:v1-10}).
+
+\input{_chapitres/ontologie/gen/fig_1_10}
+
+
+\subsection{Modules K et L : individus d'agrégation}
+\label{sec:core-KL}
+
+Les modules K et L présentent les individus de la couche pivot. Le module K contient neuf individus d'\cn{AggregationFunction} : \cn{Sum}, \cn{Average}, \cn{WeightedAverage}, \cn{Minimum}, \cn{Maximum}, \cn{Ratio}, \cn{Count}, \cn{LastKnownValue} et \cn{Difference}. Le module L contient cinq individus d'\cn{AggregationRule} : \cn{Rule\_InventoryLevel\_From\_InOutEvents}, \cn{Rule\_WIP\_Between\_Equipments}, \cn{Rule\_CycleTime\_Machine\_To\_Line}, \cn{Rule\_Availability\_From\_Uptime\_Downtime} et \cn{Rule\_OEE\_From\_Availability\_Performance\_Quality}. Chaque règle déclare la fonction qu'elle utilise et les périmètres source et cible de l'agrégation ; par exemple, la règle qui agrège les temps de cycle des machines vers la ligne utilise la moyenne pondérée, d'un périmètre \cn{MachineScope} vers un périmètre \cn{LineScope}. Le Core compte au total 79~individus : ces quatorze individus, une méthode de normalisation et un jeu illustratif (lignes de production, machines, tampons, événements, contextes d'observation et métriques de niveau~3) (figures~\ref{fig:v1-11} et~\ref{fig:v1-12}).
+
+\input{_chapitres/ontologie/gen/fig_1_11}
+\input{_chapitres/ontologie/gen/fig_1_12}
+\FloatBarrier
+
+
+\subsection{Notation floue des scores et propriétés de données}
+\label{sec:core-limites}
+
+La classe \cn{FuzzyPerformanceGradeSet} représente un vecteur d'appartenance aux grades A à F, utilisé pour agréger les performances sans mélanger les unités physiques. La propriété \cn{hasFuzzyGradeSet} désigne un tel vecteur et \cn{scoredByRule} la règle de normalisation (\cn{NormalizationRule}) appliquée. La propriété \cn{contributesToPerformanceAttribute} exprime la contribution du score d'une métrique à un attribut de performance, sans constituer une agrégation de valeurs physiques entre niveaux de métriques ; \cn{contributesToEvaluation} relie un attribut (\cn{SCORPerformanceAttribute}) à une évaluation (\cn{SCORPerformanceEvaluation}).
+
+Le Core définit en outre 39~propriétés de données (identifiants, horodatages, valeurs, unités, bornes de normalisation, poids et grades), décrites à l'annexe~\ref{app:proprietes}.
+
+\section{Règles de calcul, réutilisation de SCONTO et exemple d'instanciation}
+\label{sec:regles-exemple}
+
+Les modules K et L du Core (section~\ref{sec:core-KL}) fournissent les fonctions et les règles d'agrégation sous forme d'individus. Les paragraphes suivants précisent le rôle de ces règles, la réutilisation de SCONTO et un exemple qui parcourt la chaîne d'unification.
+
+\subsection{Règles de calcul et d'agrégation formalisées}
+\label{sec:regles-calcul}
+L'ontologie formalise les principales règles de construction des indicateurs VSM et de leur agrégation vers les métriques SCOR de niveau~3, conformément au fonctionnement décrit à la section~\ref{sec:svu-couches}. Chaque règle précise les données d'entrée, la fonction appliquée et le périmètre de calcul. Le tableau~\ref{tab:regles_calcul} présente la fonction de chacune.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Règles de calcul et fonctions associées}
+\label{tab:regles_calcul}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{5.5cm}|p{8cm}|}
+\hline
+\textbf{Règle} & \textbf{Fonction} \\
+\hline
+\hline
+\texttt{Rule\_\allowbreak{}InventoryLevel\_\allowbreak{}From\_\allowbreak{}InOutEvents} & Calcule le niveau de stock à partir du stock initial, des entrées et des sorties d’une entité de stockage \\
+\hline
+\texttt{Rule\_\allowbreak{}WIP\_\allowbreak{}Between\_\allowbreak{}Equipments} & Calcule l’encours présent dans un buffer, une file FIFO ou un supermarket entre deux équipements \\
+\hline
+\texttt{Rule\_\allowbreak{}CycleTime\_\allowbreak{}Machine\_\allowbreak{}To\_\allowbreak{}Line} & Agrège les temps de cycle de plusieurs machines au niveau d’une ligne, généralement par moyenne pondérée \\
+\hline
+\texttt{Rule\_\allowbreak{}Availability\_\allowbreak{}From\_\allowbreak{}Uptime\_\allowbreak{}Downtime} & Calcule la disponibilité à partir des temps de fonctionnement et d’arrêt \\
+\hline
+\texttt{Rule\_\allowbreak{}OEE\_\allowbreak{}From\_\allowbreak{}Availability\_\allowbreak{}Performance\_\allowbreak{}Quality} & Calcule l’OEE à partir de la disponibilité, de la performance et de la qualité \\
+\hline
+\end{tabular}
+\end{table}
+
+Chaque règle est reliée à une \cn{AggregationFunction}, telle que la somme, le ratio, la moyenne ou la moyenne pondérée, et à un \cn{AggregationScope} qui précise son niveau d'application : équipement, buffer, ligne, atelier ou acteur.
+
+Par exemple, les événements d’entrée et de sortie d’un buffer permettent de calculer son encours :
+\begin{align*}
+    & \text{\texttt{bufferEntry} / \texttt{bufferExit}} \\
+    \rightarrow\quad & \text{\texttt{Rule\_WIP\_Between\_Equipments}} \\
+    \rightarrow\quad & \text{\texttt{WorkInProcess} associé à \texttt{Buffer\_AB}}
+\end{align*}
+
+De même, les temps de cycle observés sur plusieurs machines peuvent être consolidés au niveau de la ligne :
+\begin{align*}
+    & \text{\texttt{CycleTime\_Machine\_1}} \\
+    & \text{\texttt{CycleTime\_Machine\_2}} \\
+    & \text{\texttt{CycleTime\_Machine\_3}} \\
+    \rightarrow\quad & \text{\texttt{Rule\_CycleTime\_Machine\_To\_Line}} \\
+    \rightarrow\quad & \text{\texttt{WeightedAverage}} \\
+    \rightarrow\quad & \text{\texttt{CycleTime\_Line}}
+\end{align*}
+
+Les indicateurs ainsi calculés alimentent, par le module pivot, les métriques SCOR de niveau~3.
+
+\subsection{Réutilisation sélective des modules SCONTO}
+\label{sec:reutilisation-sconto}
+SCONTO-SVU étend SCONTO en réutilisant les modules nécessaires à la formalisation du SVU Framework, sans redéfinir les concepts de référence qu'ils portent. Le tableau~\ref{tab:modules_sconto} précise le rôle de chacun.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Modules SCONTO réutilisés et rôle dans SCONTO-SVU}
+\label{tab:modules_sconto}
+\begin{tabular}{|p{3.5cm}|p{10cm}|}
+\hline
+\textbf{Module SCONTO} & \textbf{Rôle dans SCONTO-SVU} \\
+\hline
+\texttt{SCOPRO} & Représenter les processus, leurs éléments et les activités associées \\
+\hline
+\texttt{SCOME} & Représenter les métriques, les indicateurs et les attributs de performance \\
+\hline
+\texttt{SCOBE} & Soutenir l’évaluation, le benchmarking et l’interprétation de la performance \\
+\hline
+\end{tabular}
+\end{table}
+
+Les concepts propres à SCONTO-SVU complètent ces modules : événements bruts, indicateurs VSM, contextes d'observation, micro-activités et règles de normalisation, de correspondance et d'agrégation.
+
+\subsection{Exemple synthétique d'instanciation}
+\label{sec:exemple-instanciation}
+
+L'exemple suivant illustre l'enchaînement des classes et des règles sur un cas simple ; les individus qu'il mentionne lui sont propres.
+Considérons une ligne de remplissage composée de trois machines contribuant au même processus SCOR de niveau~3, sM1.3 (Produce and Test). Les événements observés sur chaque machine sont reliés à une métrique consolidée au niveau de la ligne.
+Les événements de début et de fin de cycle sont d'abord représentés par des instances de \cn{RawEvent}. La VSM Layer les utilise pour calculer le temps de cycle de chaque machine ; le tableau~\ref{tab:performances_machines} donne ces temps et les volumes traités.
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Temps de cycle et volumes traités par machine}
+\label{tab:performances_machines}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{4cm} C C}
+\toprule
+\textbf{Machine} & \textbf{Temps de cycle} & \textbf{Volume traité} \\
+\midrule
+\texttt{Machine\_FILL\_01} & 90 s  & 100 unités \\
+\addlinespace % Ajoute un léger espace pour aérer
+\texttt{Machine\_FILL\_02} & 92 s  & 150 unités \\
+\addlinespace
+\texttt{Machine\_FILL\_03} & 95 s  & 50 unités \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Chaque indicateur est associé à un \cn{ObservationContext} précisant notamment l’acteur, l’équipement, le produit, l’ordre de travail et la période considérée.
+
+Exemple de contexte d’observation :
+\begin{align*}
+    & \text{\texttt{ObservationContext\_FILL\_02}} \\
+    \text{Actor}\quad & \text{\texttt{: Entreprise AXY\_SA}} \\
+    \text{Equipment}\quad & \text{\texttt{: Machine\_FILL\_02}} \\
+    \text{Product}\quad & \text{\texttt{: Produit\_A}} \\
+    \text{WorkOrder}\quad & \text{\texttt{: OF\_2025\_001}} \\
+    \text{Period}\quad & \text{\texttt{: Poste\_matin\_2025\_05\_23}}
+\end{align*}
+
+\noindent Les opérations réalisées par les trois machines sont représentées par des instances de \cn{MicroActivity} de type remplissage. Une même règle de correspondance les rattache au processus SCOR de niveau 3 concerné :
+
+Exemple de mapping des équipements vers les processus SCOR :
+\begin{align*}
+    \text{\texttt{Remplissage\_FILL\_01}} & \rightarrow \text{\texttt{sM1.3 Produce and Test}} \\
+    \text{\texttt{Remplissage\_FILL\_02}} & \rightarrow \text{\texttt{sM1.3 Produce and Test}} \\
+    \text{\texttt{Remplissage\_FILL\_03}} & \rightarrow \text{\texttt{sM1.3 Produce and Test}}
+\end{align*}
+
+La règle \cn{Rule\_CycleTime\_Machine\_To\_Line} agrège ensuite les temps de cycle par moyenne pondérée selon les volumes traités :
+\begin{equation}
+    \mathit{CT}_{\text{sM1.3}} = \frac{(90 \times 100) + (92 \times 150) + (95 \times 50)}{100 + 150 + 50} = 91,83\ \text{s}
+\end{equation}
+
+La métrique SCOR de niveau 3 obtenue est alors instanciée comme suit :
+
+\begin{align*}
+    \text{SCORMetric}\quad & \text{\texttt{: CycleTime\_sM1.3\_Line\_1}} \\
+    \text{MetricValue}\quad & \text{\texttt{: 91,83}} \\
+    \text{MetricUnit}\quad & \text{\texttt{: seconde}} \\
+    \text{ProducedByRule}\quad & \text{\texttt{: Rule\_CycleTime\_Machine\_To\_Line}} \\
+    \text{AssociatedProcess}\quad & \text{\texttt{: sM1.3 Produce and Test}}
+\end{align*}
+
+La chaîne de traçabilité peut être résumée ainsi :
+
+\begin{align*}
+    & \text{RawEvent de chaque machine} \\
+    \rightarrow\quad & \text{\texttt{CycleTime} par machine} \\
+    \rightarrow\quad & \text{\texttt{ObservationContext}} \\
+    \rightarrow\quad & \text{\texttt{MicroActivity} de remplissage} \\
+    \rightarrow\quad & \text{\texttt{CorrespondenceRule} vers \texttt{sM1.3}} \\
+    \rightarrow\quad & \text{\texttt{AggregationRule}} \\
+    \rightarrow\quad & \text{\texttt{CycleTime\_sM1.3\_Line\_1} = 91,83 s}
+\end{align*}

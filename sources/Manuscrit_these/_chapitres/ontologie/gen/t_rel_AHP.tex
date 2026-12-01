@@ -1,0 +1,43 @@
+{\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}}
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Concerns\allowbreak{}Work\allowbreak{}Order} & \texttt{core:\allowbreak{}Work\allowbreak{}Order} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Concerns\allowbreak{}Micro\allowbreak{}Activity} & \texttt{core:\allowbreak{}Micro\allowbreak{}Activity} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{J)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Concerns\allowbreak{}Equipment} & \texttt{core:\allowbreak{}Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Concerns\allowbreak{}Machine} & \texttt{core:\allowbreak{}Machine} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Concerns\allowbreak{}Storage} & \texttt{core:\allowbreak{}Storage\allowbreak{}Entity} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{D)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{uses\allowbreak{}VSMIndicator} & \texttt{core:\allowbreak{}VSMIndicator} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{H)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{uses\allowbreak{}SCORMetric} & \texttt{core:\allowbreak{}SCORMetric} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{I)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{uses\allowbreak{}Performance\allowbreak{}Attribute} & \texttt{core:\allowbreak{}SCORPerformance\allowbreak{}Attribute} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{I)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Result} & \texttt{decision\allowbreak{}Made\allowbreak{}By\allowbreak{}Agent} & \texttt{agent:\allowbreak{}Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 1..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Problem\allowbreak{}Owned\allowbreak{}By\allowbreak{}Agent} & \texttt{agent:\allowbreak{}Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Triggered\allowbreak{}By\allowbreak{}Agent\allowbreak{}Decision} & \texttt{agent:\allowbreak{}Agent\allowbreak{}Decision} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Uses\allowbreak{}Agent\allowbreak{}Observation} & \texttt{agent:\allowbreak{}Agent\allowbreak{}Observation} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Uses\allowbreak{}Execution\allowbreak{}Trace} & \texttt{agent:\allowbreak{}Agent\allowbreak{}Execution\allowbreak{}Trace} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Result} & \texttt{decision\allowbreak{}Produces\allowbreak{}Agent\allowbreak{}Decision} & \texttt{agent:\allowbreak{}Agent\allowbreak{}Decision} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Result} & \texttt{decision\allowbreak{}Reported\allowbreak{}As\allowbreak{}Performance\allowbreak{}Record} & \texttt{agent:\allowbreak{}Agent\allowbreak{}Performance\allowbreak{}Record} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Triggered\allowbreak{}By\allowbreak{}Message} & \texttt{aer:\allowbreak{}AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Problem} & \texttt{decision\allowbreak{}Triggered\allowbreak{}By\allowbreak{}Replanning\allowbreak{}Request} & \texttt{aer:\allowbreak{}Replanning\allowbreak{}Request\allowbreak{}Message} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{C)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Result} & \texttt{decision\allowbreak{}Responds\allowbreak{}To\allowbreak{}Message} & \texttt{aer:\allowbreak{}AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Result} & \texttt{decision\allowbreak{}Produces\allowbreak{}AERMessage} & \texttt{aer:\allowbreak{}AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Result} & \texttt{decision\allowbreak{}Reported\allowbreak{}By\allowbreak{}Metric\allowbreak{}Report} & \texttt{aer:\allowbreak{}Metric\allowbreak{}Report} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package B & \texttt{AHPDecision\allowbreak{}Result} & \texttt{decision\allowbreak{}Reported\allowbreak{}By\allowbreak{}Indicator\allowbreak{}Report} & \texttt{aer:\allowbreak{}Indicator\allowbreak{}Report} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package C & \texttt{AHPCriterion} & \texttt{criterion\allowbreak{}Based\allowbreak{}On\allowbreak{}VSMIndicator} & \texttt{core:\allowbreak{}VSMIndicator} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{H)} & 0..* & 0..* \\
+Package C & \texttt{AHPCriterion} & \texttt{criterion\allowbreak{}Based\allowbreak{}On\allowbreak{}SCORMetric} & \texttt{core:\allowbreak{}SCORMetric} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{I)} & 0..* & 0..* \\
+Package C & \texttt{AHPCriterion} & \texttt{criterion\allowbreak{}Based\allowbreak{}On\allowbreak{}Performance\allowbreak{}Attribute} & \texttt{core:\allowbreak{}SCORPerformance\allowbreak{}Attribute} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{I)} & 0..* & 0..* \\
+Package D & \texttt{AHPAlternative} & \texttt{alternative\allowbreak{}Represents\allowbreak{}Machine} & \texttt{core:\allowbreak{}Machine} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package D & \texttt{AHPAlternative} & \texttt{alternative\allowbreak{}Represents\allowbreak{}Equipment} & \texttt{core:\allowbreak{}Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package D & \texttt{AHPAlternative} & \texttt{alternative\allowbreak{}Represents\allowbreak{}Actor} & \texttt{core:\allowbreak{}Supply\allowbreak{}Chain\allowbreak{}Actor} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{B)} & 0..* & 0..* \\
+Package D & \texttt{AHPAlternative} & \texttt{alternative\allowbreak{}Represents\allowbreak{}Work\allowbreak{}Order} & \texttt{core:\allowbreak{}Work\allowbreak{}Order} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..* \\
+\end{longtable}
+}

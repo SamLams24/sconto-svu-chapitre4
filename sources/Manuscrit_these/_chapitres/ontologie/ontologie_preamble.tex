@@ -1,0 +1,54 @@
+% =====================================================================================
+% Preambule des chapitres ontologiques integres (version de travail integree)
+% Charge depuis main.tex, avant \begin{document}.
+% Reprend, adaptes a la classe StyleThese, les macros de la V1 autonome (preamble_v1.tex).
+% =====================================================================================
+\usepackage{needspace}
+\usepackage{pgffor}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{xcolor}
+% \seqsplit est utilise par chapitre5.tex (E3) mais n'etait charge que dans le sous-projet Overleaf du chapitre :
+% chargement ici (aucun texte du chapitre n'est modifie)
+\usepackage{seqsplit}
+
+% titre de bloc (remplace \paragraph, dont le format de la these force un \newline)
+\newcommand{\ontopara}[1]{\par\medskip\noindent\textbf{#1}\par\nopagebreak\smallskip}
+
+% --- macros d'ecriture ---
+\newcommand{\cn}[1]{\texttt{#1}}
+\newcommand{\owl}[1]{\texttt{owl:#1}}
+\newcommand{\statut}[1]{\textit{#1}}
+\providecommand{\vref}[1]{figure~\ref{fig:v#1}}
+
+% --- couleurs des figures TikZ de la V1 ---
+\definecolor{ontoblue}{RGB}{221,235,247}
+\definecolor{ontogreen}{RGB}{226,240,217}
+\definecolor{ontoorange}{RGB}{252,228,214}
+\definecolor{ontogray}{RGB}{237,237,237}
+\definecolor{ontoyellow}{RGB}{255,242,204}
+
+% --- legende d'un tableau long (longtable sans \caption interne) ---
+\newcommand{\tabcap}[2]{\par\needspace{9\baselineskip}\medskip\noindent\captionof{table}{#1}\label{#2}\par\nopagebreak}
+
+% --- figures : image jamais modifiee, seule l'echelle d'affichage change ---
+% Paysage : page entiere (non flottant), zone utile elargie au-dela des marges de la these (25,5 x 16,4 cm, legende comprise).
+% Le bloc est centre verticalement dans une boite de hauteur \textheight a ressort infini : pas de page blanche, pas de debordement signale.
+\newcommand{\ontofigland}[3]{%
+  \begin{landscape}%
+  \thispagestyle{plain}%
+  \noindent\vbox to \textheight{\vss
+    \hbox to \linewidth{\hss\vbox{\hsize=25.5cm\centering
+      \includegraphics[width=25.5cm,height=16.4cm,keepaspectratio]{#1}\par\vskip 4pt
+      \captionof{figure}{#2}\label{#3}}\hss}%
+    \vss}%
+  \end{landscape}}
+% Portrait : flottant, zone utile 16,6 x 20,5 cm.
+\newcommand{\ontofigport}[3]{%
+  \begin{figure}[htbp]%
+  \centering
+  \makebox[\linewidth][c]{\includegraphics[width=16.6cm,height=20.5cm,keepaspectratio]{#1}}%
+  \caption{#2}\label{#3}%
+  \end{figure}}
+
+% compteur absorbant la numerotation automatique des longtable du chapitre 4
+\newcounter{ontolt}

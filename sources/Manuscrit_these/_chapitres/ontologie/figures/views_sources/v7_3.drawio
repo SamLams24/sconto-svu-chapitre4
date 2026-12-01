@@ -1,0 +1,294 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="ISA-95 - Package C">
+    <mxGraphModel page="1" pageWidth="5200" pageHeight="3300" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="module" parent="1" vertex="1" value="Package C · ISA-95 Equipment Roles" style="rounded=0;html=1;verticalAlign=top;spacingTop=18;fontSize=27;fontStyle=1;fillColor=#edf3fa;strokeColor=#7188a4;">
+          <mxGeometry x="950" y="350" width="2800" height="2500" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ER" parent="module" vertex="1" value="&lt;b&gt;ISA95EquipmentRole&lt;/b&gt;&lt;hr/&gt;+ hasISA95RoleCode : string" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;">
+          <mxGeometry x="850" y="300" width="850" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EXT" parent="1" vertex="1" value="ISA95ExtensionEntity&lt;br&gt;(Package A)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="2100" y="100" width="600" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_EE" parent="1" vertex="1" value="EquipmentElement&lt;br&gt;(Core · Module C)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="650" width="600" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IS" parent="1" vertex="1" value="InformationSystem&lt;br&gt;(Core · Module C)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="4200" y="650" width="600" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_ER" parent="1" edge="1" source="cls_ER" target="cls_EXT" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.23529411764705882;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2000" y="530" />
+              <mxPoint x="1050" y="530" />
+              <mxPoint x="1050" y="280" />
+              <mxPoint x="2400" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_hasRole" parent="1" edge="1" source="c_EE" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.2777777777777778;exitPerimeter=0;entryX=0.0;entryY=0.20833333333333334;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_0" parent="1" vertex="1" value="hasISA95Role" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1058.8" y="642" width="182.4" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_1" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="630.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_2" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1720.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_isRoleOf" parent="1" edge="1" source="cls_ER" target="c_EE" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.7083333333333334;exitPerimeter=0;entryX=1.0;entryY=0.7222222222222222;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="820" />
+              <mxPoint x="1150" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_3" parent="1" vertex="1" value="isISA95RoleOf" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1052.2" y="827" width="195.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_4" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1720.0" y="827" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_5" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="630.0" y="787" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_supRole" parent="1" edge="1" source="c_IS" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.20833333333333334;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_6" parent="1" vertex="1" value="supportsISA95Role" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3225.8" y="642" width="248.4" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_7" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="4120.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_8" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2650.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_Ent" parent="module" vertex="1" value="EnterpriseRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="900" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_Ent" parent="1" edge="1" source="cls_R_Ent" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="1295" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RE" parent="1" vertex="1" value="EnterpriseRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="1250" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RE" parent="1" edge="1" source="i_RE" target="cls_R_Ent" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.45;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_9" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="1242" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_Site" parent="module" vertex="1" value="SiteRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="1250" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_Site" parent="1" edge="1" source="cls_R_Site" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="1645" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RS" parent="1" vertex="1" value="SiteRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="1600" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RS" parent="1" edge="1" source="i_RS" target="cls_R_Site" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.45;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_10" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="1592" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_Area" parent="module" vertex="1" value="AreaRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="1600" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_Area" parent="1" edge="1" source="cls_R_Area" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="1995" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RA" parent="1" vertex="1" value="AreaRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="1950" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RA" parent="1" edge="1" source="i_RA" target="cls_R_Area" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.45;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_11" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="1942" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_WC" parent="module" vertex="1" value="WorkCenterRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="1950" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_WC" parent="1" edge="1" source="cls_R_WC" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="2345" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RWC" parent="1" vertex="1" value="WorkCenterRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="2300" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RWC" parent="1" edge="1" source="i_RWC" target="cls_R_WC" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.45;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_12" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="2292" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_WU" parent="module" vertex="1" value="WorkUnitRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="2300" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_WU" parent="1" edge="1" source="cls_R_WU" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="2695" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RWU" parent="1" vertex="1" value="WorkUnitRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="2650" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RWU" parent="1" edge="1" source="i_RWU" target="cls_R_WU" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.45;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_13" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="2642" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_EM" parent="module" vertex="1" value="EquipmentModuleRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="900" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_EM" parent="1" edge="1" source="cls_R_EM" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="1295" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_REM" parent="1" vertex="1" value="EquipmentModuleRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="3900" y="1250" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_REM" parent="1" edge="1" source="i_REM" target="cls_R_EM" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.45;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_14" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="1242" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_CM" parent="module" vertex="1" value="ControlModuleRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="1250" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_CM" parent="1" edge="1" source="cls_R_CM" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="1645" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RCM" parent="1" vertex="1" value="ControlModuleRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="3900" y="1600" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RCM" parent="1" edge="1" source="i_RCM" target="cls_R_CM" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.45;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_15" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="1592" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_St" parent="module" vertex="1" value="StorageRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="1600" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_St" parent="1" edge="1" source="cls_R_St" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="1995" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RSt" parent="1" vertex="1" value="StorageRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="3900" y="1950" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RSt" parent="1" edge="1" source="i_RSt" target="cls_R_St" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.45;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_16" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="1942" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_R_IS" parent="module" vertex="1" value="InformationSystemRole" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="1950" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_R_IS" parent="1" edge="1" source="cls_R_IS" target="cls_ER" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="2345" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_RIS" parent="1" vertex="1" value="InformationSystemRole_Default&lt;br&gt;(Generic ISA-95 Individuals)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=4;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="3900" y="2300" width="850" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_RIS" parent="1" edge="1" source="i_RIS" target="cls_R_IS" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.45;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_17" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="2292" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="note_19" parent="1" vertex="1" value="Les neuf individus de rôle sont des instances réutilisables du groupe Generic ISA-95 Individuals." style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="2960" width="5000" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_20" parent="1" vertex="1" value="Cardinalités des associations : synthèse intermodules. Généralisation et rdf:type : sans cardinalité numérique." style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3020" width="5000" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

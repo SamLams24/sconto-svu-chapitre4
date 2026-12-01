@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="ISA-95 - Package E">
+    <mxGraphModel page="1" pageWidth="3800" pageHeight="2380" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="module" parent="1" vertex="1" value="Package E · Alignment Classes" style="rounded=0;html=1;verticalAlign=top;spacingTop=18;fontSize=27;fontStyle=1;fillColor=#edf3fa;strokeColor=#7188a4;">
+          <mxGeometry x="1100" y="250" width="1500" height="1800" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_AE" parent="module" vertex="1" value="ISA95AlignedEquipment" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="300" y="250" width="850" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_PA" parent="1" vertex="1" value="ISA95PhysicalAsset&lt;br&gt;(Package D)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="500" width="650" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_AE" parent="1" edge="1" source="cls_AE" target="cls_PA" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cls_AS" parent="module" vertex="1" value="ISA95AlignedStorage" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="300" y="600" width="850" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_SR" parent="1" vertex="1" value="ISA95StorageResource&lt;br&gt;(Package D)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="850" width="650" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_AS" parent="1" edge="1" source="cls_AS" target="cls_SR" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cls_AIS" parent="module" vertex="1" value="ISA95AlignedInformationSystem" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="300" y="950" width="850" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_IR" parent="1" vertex="1" value="ISA95InformationResource&lt;br&gt;(Package D)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="1200" width="650" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_AIS" parent="1" edge="1" source="cls_AIS" target="cls_IR" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cls_ACE" parent="module" vertex="1" value="ISA95AlignedControlElement" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="300" y="1300" width="850" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_CR" parent="1" vertex="1" value="ISA95ControlResource&lt;br&gt;(Package D)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="1550" width="650" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_ACE" parent="1" edge="1" source="cls_ACE" target="cls_CR" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_EE" parent="1" vertex="1" value="EquipmentElement&lt;br&gt;(Core · Module C)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="3000" y="500" width="650" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_SE" parent="1" vertex="1" value="StorageEntity&lt;br&gt;(Core · Module D)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="3000" y="850" width="650" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IS" parent="1" vertex="1" value="InformationSystem&lt;br&gt;(Core · Module C)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="3000" y="1200" width="650" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_alnEq" parent="1" edge="1" source="cls_AE" target="c_EE" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_0" parent="1" vertex="1" value="alignsEquipmentElement" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2392.8" y="502" width="314.4" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_1" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2250.0" y="567" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_2" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2920.0" y="567" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_alnSt" parent="1" edge="1" source="cls_AS" target="c_SE" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_3" parent="1" vertex="1" value="alignsStorageEntity" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2412.6" y="852" width="274.79999999999995" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_4" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2250.0" y="917" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_5" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2920.0" y="917" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_alnIS" parent="1" edge="1" source="cls_AIS" target="c_IS" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_6" parent="1" vertex="1" value="alignsInformationSystem" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2386.2" y="1202" width="327.59999999999997" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_7" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2250.0" y="1267" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_8" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2920.0" y="1267" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_alnCE" parent="1" edge="1" source="cls_ACE" target="c_EE" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.75;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="1610" />
+              <mxPoint x="2750" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_9" parent="1" vertex="1" value="alignsControlElement" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2406.0" y="1552" width="288.0" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_10" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2250.0" y="1617" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_11" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2920.0" y="597" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="note_13" parent="1" vertex="1" value="Les classes de ce package qualifient les entités du Core comme alignées ISA-95." style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="2130" width="3600" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_14" parent="1" vertex="1" value="Cardinalités conceptuelles : synthèse intermodules. Triangle creux : généralisation, sans cardinalité numérique." style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="2190" width="3600" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

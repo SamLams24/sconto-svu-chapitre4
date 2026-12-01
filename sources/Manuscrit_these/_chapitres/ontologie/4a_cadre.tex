@@ -1,0 +1,325 @@
+\section{Introduction}
+\label{sec:onto-intro}
+
+Le présent chapitre formalise l'architecture du SVU Framework à travers l'ontologie SCONTO-SVU (\textit{Supply Chain Ontology for SCOR-VSM Unification}). Alors que le cadre conceptuel définit l'organisation des couches fonctionnelles et les mécanismes d'articulation entre SCOR et VSM,
+l'ontologie en constitue la spécification sémantique : elle explicite les concepts, leurs relations et les contextes dans lesquels les observations opérationnelles sont interprétées. 
+Conçue en OWL~2~DL, SCONTO-SVU s'appuie sur les sous-ontologies SCOPRO, SCOME et SCOBE de SCONTO \cite{vegetti_sconto_2021}, dont elle réutilise les concepts et les relations nécessaires à la formalisation de l'unification
+SCOR-VSM. 
+Elle articule trois ensembles de connaissances : les données opérationnelles issues du terrain industriel, les indicateurs structurés selon la logique du Value Stream Mapping et les processus et métriques du référentiel SCOR. Son périmètre associe les acteurs, les ressources, les équipements et les systèmes d'information aux événements bruts, aux micro-activités et aux indicateurs VSM ; il comprend également les processus SCOR, les métriques de performance, les contextes d'observation et les règles de normalisation, de correspondance et d'agrégation. Les relations formalisées déterminent à quelle activité une observation se rapporte, dans quel contexte elle a été produite et selon quelles règles elle contribue à une métrique, ce qui préserve la traçabilité entre les données sources, les transformations spécifiées et les résultats agrégés.
+
+Ce chapitre présente la formalisation de l'ontologie SCONTO-SVU. Il précise d'abord les objectifs de la formalisation (section~\ref{sec:objectifs_formalisation_sconto_svu}), ses principes de structuration (section~\ref{sec:principes_structuration_sconto_svu}), l'organisation d'ensemble de SCONTO-SVU (section~\ref{sec:organisation_sconto_svu}) et les conventions de représentation (section~\ref{sec:statuts}). Il décrit ensuite le noyau d'unification, ou \emph{Core} (section~\ref{sec:core}), les règles de calcul et un exemple d'instanciation (section~\ref{sec:regles-exemple}), puis les extensions de décision, de planification et d'alignement industriel (section~\ref{sec:extensions-decision}). Les extensions Agent et AER, qui formalisent l'architecture multi-agents, sont présentées au chapitre~\ref{chap:archi-agents}, avec l'architecture conceptuelle qu'elles traduisent.
+
+Le chapitre emploie le vocabulaire d'OWL~2 \cite{w3c_owl2_structure_2012} : une \emph{classe} regroupe des individus, une \emph{propriété d'objet} relie deux individus, une \emph{propriété de données} associe un individu à une valeur littérale, une \emph{restriction} impose une condition aux instances d'une classe et un \emph{individu} est une instance nommée. Par convention, la partie terminologique d'une ontologie (classes, propriétés, restrictions) est désignée par \emph{TBox} et sa partie assertionnelle (individus et assertions les concernant) par \emph{ABox}.
+
+\section{Objectif de la formalisation ontologique}
+\label{sec:objectifs_formalisation_sconto_svu}
+
+L'objectif principal de SCONTO-SVU est de formaliser le passage entre
+les observations opérationnelles et l'évaluation de la performance fondée
+sur SCOR. Alors que le SVU Framework définit les couches fonctionnelles
+et les mécanismes d'unification, l'ontologie en représente les concepts,
+les relations et les règles dans une structure interprétable par les
+systèmes informatiques. Cette formalisation poursuit quatre objectifs
+complémentaires.
+
+\medskip
+\noindent\textbf{Réduction des ambiguïtés conceptuelles.}
+Le premier objectif consiste à expliciter la signification des concepts
+mobilisés dans le modèle. Les notions de \emph{ligne}, de \emph{poste},
+d'\emph{activité}, de \emph{cycle}, de \emph{lot} ou de \emph{stock}
+peuvent recouvrir des acceptions différentes selon les acteurs, les
+systèmes ERP ou MES et les référentiels de performance. L'ontologie vise
+à préciser leur définition, leurs propriétés et leurs relations afin
+de limiter les divergences d'interprétation et de fournir une base
+conceptuelle commune à la représentation des informations.
+
+\medskip
+\noindent\textbf{Interopérabilité sémantique entre SCOR et VSM.}
+Le deuxième objectif est d'établir des correspondances explicites entre
+la structure processuelle et métrique de SCOR et la description
+opérationnelle des flux issue du VSM. SCOR organise l'évaluation autour
+de processus, de métriques et d'attributs de performance, tandis que
+le VSM caractérise les opérations à travers les temps, les stocks,
+les encours, les attentes, les rebuts et les gaspillages. La formalisation
+ontologique relie ces représentations afin de rendre les observations
+locales interprétables dans le cadre d'évaluation fondé sur SCOR.
+
+\medskip
+\noindent\textbf{Traçabilité entre les niveaux de représentation.}
+Le troisième objectif consiste à conserver les relations qui permettent
+de reconstituer la construction des métriques de performance. Chaque
+métrique SCOR de niveau~3 retenue dans le modèle doit pouvoir être
+rattachée aux indicateurs VSM qui l'alimentent, aux micro-activités
+concernées, aux ressources observées, aux événements bruts et aux règles
+appliquées. Cette traçabilité permet de retrouver les contributions
+opérationnelles à un résultat agrégé. Elle soutient ainsi la justification
+des calculs et le diagnostic des causes possibles de performance ou
+de contre-performance.
+
+\medskip
+\noindent\textbf{Préparation de l'exploitation numérique du modèle.}
+Le quatrième objectif est de rendre la représentation formalisée
+exploitable par des outils numériques. L'ontologie doit pouvoir être
+instanciée, interrogée et soumise à des vérifications de cohérence,
+puis servir de support à des systèmes d'aide à la décision, à des
+tableaux de bord, à des moteurs de règles ou à des modèles de simulation.
+Dans cette thèse, elle fournit notamment le socle sémantique de
+l'exploitation dynamique du SVU Framework par une architecture
+multi-agents, développée au chapitre~\ref{chap:archi-agents}.
+
+\subsection{Périmètre de la formalisation}
+\label{sec:onto-perimetre}
+
+La formalisation comprend le Core (version~4.3.1), les extensions Agent (1.1.3), AER (1.1.3), AHP (1.0.1), Forecast/MTS (1.0.1), ISA-95 (1.0.1) et DDMRP (1.0.0), ainsi que les trois sous-ontologies SCOPRO, SCOME et SCOBE de SCONTO \cite{vegetti_sconto_2021}, qui sont importées. Le raisonnement logique, conduit avec HermiT~\citep{glimm2014hermit} sur l'assemblage de ces composants, établit deux résultats distincts : l'ontologie assemblée est cohérente, c'est-à-dire qu'elle admet un modèle, et aucune de ses 614~classes nommées n'est insatisfiable.
+
+Chaque composant est décrit par des vues internes, qui présentent la structure de ses modules ou \emph{packages} (63~vues au total), et par une vue externe, qui synthétise ses dépendances entre modules (section~\ref{sec:statuts}).
+
+\section{Principes de structuration de SCONTO-SVU}
+\label{sec:principes_structuration_sconto_svu}
+
+La structuration de SCONTO-SVU repose sur sept principes de conception
+visant à préserver la généricité du modèle, la cohérence de ses
+représentations et son instanciation dans différents contextes industriels.
+Ces principes organisent la distinction entre le réseau logistique,
+les objets métier, les niveaux fonctionnels du cadre et les informations
+nécessaires à l'interprétation et à l'agrégation des observations.
+
+\medskip
+\noindent\textbf{Distinction entre réseau logistique et entreprise focale.}
+Le premier principe consiste à représenter la chaîne logistique comme un
+réseau d'acteurs, et non comme le seul périmètre de l'entreprise focale.
+Ce réseau peut comprendre des fournisseurs, des clients, des prestataires
+logistiques et des filiales. Les classes \texttt{SupplyChainNetwork}
+et \texttt{SupplyChainActor} distinguent respectivement le réseau étudié
+et les entités qui y participent. Cette structuration permet d'expliciter
+le rattachement des ressources, des équipements, des stocks et des
+indicateurs aux acteurs concernés, afin d'éviter leur regroupement
+indifférencié dans une représentation unique de l'entreprise.
+
+\medskip
+\noindent\textbf{Séparation entre couches architecturales et objets métier.}
+Le deuxième principe distingue l'organisation fonctionnelle du SVU Framework des entités qu'il représente. Une couche, telle que Data Layer ou la VSM Layer, définit un niveau fonctionnel du cadre ; elle ne se confond pas avec les machines, les capteurs, les opérateurs, les systèmes ERP ou MES et les stocks auxquels se rapportent les données traitées. Les objets métier ne sont donc pas modélisés comme des sous-classes directes des couches. Cette séparation préserve la distinction entre l'architecture de traitement de l'information et la représentation du système logistique.
+
+\medskip
+\noindent\textbf{Représentation générique de la structure physique.}
+Le troisième principe vise à représenter la diversité des organisations
+industrielles au moyen d'une structure physique générique. Certains
+systèmes sont décrits par sites, ateliers et lignes, tandis que d'autres
+mobilisent des cellules, des postes ou des machines. La classe
+\texttt{EquipmentElement} fournit le concept générique permettant de
+représenter les éléments physiques retenus : site, zone, atelier, ligne,
+centre de travail, cellule, poste, machine, outillage ou capteur.
+La représentation peut ainsi être adaptée à la granularité du système étudié.
+
+\medskip
+\noindent\textbf{Modélisation explicite des lieux de stockage.}
+Le quatrième principe consiste à représenter les emplacements dans
+lesquels les matières et les produits sont stockés ou placés en attente.
+Cette représentation fournit un ancrage aux mesures de stock, d'encours
+(WIP) et de temps d'attente mobilisées dans l'analyse VSM. Elle repose
+sur la classe \texttt{StorageEntity} et ses spécialisations :
+\texttt{Warehouse}, \texttt{StorageZone}, \texttt{StorageUnit},
+\texttt{Buffer}, \texttt{InputBuffer}, \texttt{OutputBuffer},
+\texttt{Supermarket} et \texttt{FIFOLane}. Les lieux de stockage sont
+ainsi identifiés comme des objets du modèle auxquels les observations
+quantitatives peuvent être rattachées.
+
+\medskip
+\noindent\textbf{Contextualisation des observations.}
+Le cinquième principe impose de rattacher chaque mesure à son contexte
+d'observation. L'interprétation d'un indicateur VSM requiert de préciser
+l'acteur, l'équipement ou le lieu de stockage concerné, le produit,
+l'ordre et la période de référence, ainsi que, lorsque cela est pertinent,
+la ressource humaine associée. La classe \texttt{ObservationContext}
+formalise ces informations et relie la mesure à l'environnement dans
+lequel elle a été produite.
+
+\medskip
+\noindent\textbf{Définition des périmètres d'agrégation.}
+Le sixième principe consiste à expliciter le périmètre auquel
+s'applique chaque règle d'agrégation. Un indicateur peut être consolidé
+à l'échelle d'une machine, d'un poste, d'une ligne, d'un atelier,
+d'un acteur ou de la chaîne logistique. La classe
+\texttt{AggregationScope} précise cette échelle de consolidation.
+Elle complète le contexte d'observation en distinguant le périmètre
+dans lequel une mesure est produite de celui dans lequel elle contribue
+à un résultat agrégé.
+
+\medskip
+\noindent\textbf{Absence de niveau 4 SCOR universel.}
+Le septième principe consiste à préserver la distinction entre les
+processus de référence et les opérations propres au terrain.
+Les activités opérationnelles dépendent du secteur, des produits,
+des équipements et des pratiques locales ; elles ne sont donc pas
+figées dans une classification universelle supplémentaire.
+SCONTO-SVU les représente sous forme d'instances de micro-activités
+configurables, reliées aux processus SCOR de niveau~3 par des règles
+de correspondance. Ce choix permet d'intégrer la diversité des
+opérations sans imposer une nomenclature opérationnelle unique.
+
+
+\section{Organisation de SCONTO-SVU}
+\label{sec:organisation_sconto_svu}
+
+SCONTO-SVU comprend sept sous-ontologies : un noyau sémantique commun, le \emph{Core}, et six sous-ontologies spécialisées, désignées \emph{Agent}, \emph{AER}, \emph{AHP}, \emph{Forecast/MTS}, \emph{DDMRP} et \emph{ISA-95}. La figure~\ref{fig:organisation-generale-sconto-svu} présente l'organisation du noyau, ses dépendances envers SCONTO et les relations entre les composants ; la hiérarchie des importations est détaillée à la figure~\ref{fig:arch-imports} (section~\ref{sec:onto-imports}).
+L'appellation SCONTO-SVU désigne ici l'ensemble de cette architecture, tandis que le package central, identifié par la mention \emph{Core ontology}, correspond à son noyau d'unification. Les sous-ontologies SCOPRO, SCOME et SCOBE appartiennent à SCONTO et
+constituent le socle de référence réutilisé par ce noyau. Cette distinction sépare les connaissances réutilisées depuis le référentiel ontologique des
+contributions propres à l'unification SCOR-VSM et à son exploitation.
+
+Le noyau représente les objets métier et les relations nécessaires à l'articulation entre observations opérationnelles et évaluation de la performance : acteurs, ressources, flux, événements bruts, indicateurs VSM,
+contextes d'observation, micro-activités, processus et métriques SCOR. Il formalise également les correspondances et les règles de transformation qui relient ces objets. Les sous-ontologies spécialisées enrichissent cette
+représentation selon des responsabilités distinctes, sans être assimilées à des couches fonctionnelles supplémentaires du SVU Framework. La structuration ontologique organise les connaissances ; l'architecture fonctionnelle précise les traitements auxquels elles participent.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\linewidth]{_chapitres/ontologie/figures/organisation/organisation_sconto_svu.png}
+    \caption{Organisation générale de SCONTO-SVU : noyau sémantique, sous-ontologies spécialisées et dépendances avec les sous-ontologies de SCONTO.}
+    \label{fig:organisation-generale-sconto-svu}
+\end{figure}
+
+\subsection{Socle de référence et réutilisation des connaissances}
+
+Le noyau SCONTO-SVU s'appuie sur trois sous-ontologies complémentaires.
+\emph{SCOPRO} fournit la représentation des processus et de leurs éléments ;
+\emph{SCOME} formalise les métriques et les attributs de performance ;
+\emph{SCOBE} représente les connaissances relatives à l'évaluation et au
+\emph{benchmarking}.
+Cette réutilisation évite de reconstruire séparément les concepts de référence nécessaires à l'interprétation de la performance. La contribution du noyau consiste à les articuler avec la granularité opérationnelle du VSM, en explicitant les objets observés, les contextes et les règles selon lesquelles les mesures locales contribuent aux métriques retenues.
+
+Les dépendances internes à SCONTO sont orientées conformément à la figure : SCOME utilise SCOPRO, tandis que SCOBE utilise conjointement SCOPRO et SCOME. Cette orientation exprime la mobilisation de la représentation processuelle par la représentation métrique, puis leur mobilisation conjointe dans l'évaluation.
+
+Les flèches bleues, étiquetées \texttt{owl:imports}, représentent les importations du noyau vers SCOPRO, SCOME et SCOBE. En OWL~2, l'importation donne accès aux entités, aux expressions et aux axiomes de l'ontologie importée ; elle ne se réduit donc pas à une référence documentaire ou à l'utilisation d'un préfixe \cite{w3c_owl2_structure_2012}. Dans la figure \ref{fig:organisation-generale-sconto-svu}, la direction de la flèche va de l'ontologie importatrice vers l'ontologie importée.
+
+\subsection{Sous-ontologies spécialisées et répartition des responsabilités}
+
+La sous-ontologie \emph{Agent} formalise les entités décisionnelles, leurs rôles, leurs états et leurs activités. Elle complète la description des objets métier par celle des responsabilités d'observation, de décision, de coordination et d'exécution. L'agent demeure distinct de l'objet qu'il représente ou pilote : la ressource appartient au système décrit, alors que l'agent porte les fonctions de pilotage qui lui sont associées. Cette séparation permet d'articuler l'architecture multi-agents au noyau sans confondre entités opérationnelles et entités décisionnelles.
+
+La sous-ontologie \emph{AER}, pour
+\emph{Amendment, Execution, Reporting}, formalise les objets de
+communication nécessaires aux échanges d'ordres, de consignes, d'états d'exécution et de résultats. Elle distingue la représentation de la communication de celle des agents qui y participent. Sa relation
+\texttt{uses} vers \emph{Agent} exprime cette dépendance : les échanges sont décrits en référence à des entités décisionnelles identifiées. Son extension du noyau permet également de rattacher les communications aux objets métier concernés, notamment les ordres de travail, les micro-activités, les ressources et les informations de performance.
+
+La sous-ontologie \emph{Forecast/MTS} représente les connaissances relatives à la prévision, à la demande et aux politiques de production sur stock
+(\emph{Make-to-Stock}, MTS). Elle étend le noyau et utilise les
+sous-ontologies \emph{Agent} et \emph{AER}, conformément aux dépendances représentées. Cette articulation situe la prévision dans un dispositif de pilotage : les informations prévisionnelles sont associées aux responsabilités décisionnelles et aux échanges par lesquels elles sont mobilisées. La représentation ontologique de ces connaissances reste distincte des algorithmes qui calculent les prévisions ou appliquent les décisions de planification.
+
+La sous-ontologie \emph{ISA-95} formalise le positionnement des
+responsabilités dans les niveaux de pilotage et d'exécution retenus pour
+l'architecture industrielle. Elle fournit une représentation de cet
+alignement, sans se substituer à la définition des agents ni aux
+mécanismes de communication. Son apport concerne l'explicitation des
+niveaux fonctionnels auxquels se rapportent les responsabilités et les
+objets du modèle ; elle n'introduit pas un niveau supplémentaire dans
+la chaîne d'unification SCOR-VSM.
+
+La sous-ontologie \emph{AHP} représente les connaissances nécessaires à
+la pondération multicritère et à l'intégration des préférences
+décisionnelles dans l'évaluation. Elle complète la représentation des
+métriques par celle de leur importance relative au regard des objectifs
+retenus. Son rattachement au noyau distingue ainsi les mesures décrivant
+le fonctionnement du système des pondérations qui orientent leur
+interprétation. La formalisation des préférences et la description des
+observations remplissent des fonctions complémentaires, mais ne
+constituent pas des informations de même nature.
+
+La sous-ontologie \emph{DDMRP} (\emph{Demand Driven Material Requirements Planning}) formalise la gestion d'un stock tampon selon la méthode DDMRP~\citep{ptak2016ddmrp} : article tamponné, profil de buffer à zones rouge, jaune et verte, demande qualifiée, position de flux nette et recommandations d'ordre. Elle spécialise les concepts de stock de \emph{Forecast/MTS}, qu'elle importe avec \emph{AER}, \emph{Agent} et le noyau.
+
+\subsection{Signification des relations et cohérence des dépendances}
+
+La lecture du diagramme repose sur la distinction entre importation,
+extension et utilisation. Les liens \texttt{owl:imports} représentent
+le mécanisme d'importation précédemment défini. Les liens rouges
+\texttt{extends} indiquent que les six sous-ontologies
+spécialisées enrichissent le noyau par des concepts et des relations propres
+à leur domaine. Les liens verts \texttt{uses} rendent explicite la
+mobilisation des connaissances d'une autre sous-ontologie. Dans les trois
+cas, la flèche est orientée depuis la composante dépendante vers la
+composante dont elle dépend ; elle ne représente ni un flux physique
+ni le sens d'un échange de messages à l'exécution.
+
+Dans cette représentation, \texttt{extends} et \texttt{uses} sont des conventions architecturales définies par la légende. Elles ne sont pas assimilées à des constructions OWL ni à des relations de subsomption entre classes. Une sous-ontologie qui étend le noyau n'est donc pas présentée comme une sous-classe de celui-ci. De même, un lien \texttt{uses} documente une dépendance d'utilisation sans suffire à établir l'existence d'une déclaration \texttt{owl:imports}.
+
+Des dépendances transversales complètent les six relations d'extension vers le noyau. \emph{DDMRP} utilise \emph{Forecast/MTS}, \emph{Forecast/MTS} et \emph{AHP} utilisent \emph{Agent} et \emph{AER},
+tandis qu'\emph{AER} utilise \emph{Agent}. Dans le socle SCONTO,
+\emph{SCOME} utilise \emph{SCOPRO}, et \emph{SCOBE} utilise les deux.
+L'organisation forme ainsi un réseau de dépendances
+orientées, qui distingue la contribution propre de chaque sous-ontologie des connaissances qu'elle mobilise. La figure synthétise ces dépendances à l'échelle des sous-ontologies. Les importations OWL les précisent : AHP et Forecast/MTS importent chacune AER, Agent et le Core, et DDMRP importe en outre Forecast/MTS (tableau~\ref{tab:imports} et figure~\ref{fig:arch-imports}).
+
+\subsection{Composants, versions et dépendances d'importation}
+\label{sec:onto-imports}
+
+Les composants de SCONTO-SVU sont reliés par des importations OWL déclarées. Le tableau~\ref{tab:stats} précise la version et les effectifs de chacun, et le tableau~\ref{tab:imports} les importations déclarées.
+
+\tabcap{Composants de SCONTO-SVU : versions et effectifs}{tab:stats}
+\input{_chapitres/ontologie/gen/t_stats}
+
+\tabcap{Importations déclarées (\owl{imports}) : le composant en ligne importe les composants marqués}{tab:imports}
+\input{_chapitres/ontologie/gen/t_imports}
+
+Le Core importe les trois sous-ontologies SCONTO ; SCOME importe SCOPRO et SCOBE importe SCOME. Chaque extension dépend du Core : Agent l'importe seul, AER importe Agent et le Core, AHP et Forecast/MTS importent chacune AER, Agent et le Core, DDMRP importe en outre Forecast/MTS, et ISA-95 n'importe que le Core. Par ces importations, AHP, Forecast/MTS et DDMRP peuvent désigner des agents et des messages : une décision AHP produit par exemple un message AER, et une recommandation DDMRP est émise par un agent. La figure~\ref{fig:arch-imports} représente cette hiérarchie sous forme réduite : une flèche relie un composant au composant le plus proche dont il dépend, les importations transitives étant omises.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,align=center,font=\small,inner sep=5pt,minimum width=3.3cm},
+  arr/.style={-{Stealth[length=2.6mm]},thick,blue!50!black},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node[box,fill=ontoorange] (DD) at (3.6,6.2) {\textbf{DDMRP} 1.0.0};
+\node[box,fill=ontoorange] (AH) at (-3.4,4.2) {\textbf{AHP} 1.0.1};
+\node[box,fill=ontoorange] (FO) at (3.6,4.2) {\textbf{Forecast/MTS} 1.0.1};
+\node[box,fill=ontogreen] (AE) at (0,2.2) {\textbf{AER} 1.1.3};
+\node[box,fill=ontogreen] (AG) at (0,0.2) {\textbf{Agent} 1.1.3};
+\node[box,fill=ontoblue] (IS) at (6.2,0.2) {\textbf{ISA-95} 1.0.1};
+\node[box,fill=ontoblue,minimum width=5cm] (CO) at (0,-2.0) {\textbf{Core} 4.3.1};
+\node[box,fill=ontogray,minimum width=7.2cm,align=center] (SC) at (0,-4.4) {\textbf{SCONTO}\\ \footnotesize SCOPRO $\leftarrow$ SCOME $\leftarrow$ SCOBE};
+\draw[arr] (DD) -- (FO);
+\draw[arr] (FO) -- (AE);
+\draw[arr] (AH) -- (AE);
+\draw[arr] (AE) -- (AG);
+\draw[arr] (AG) -- (CO);
+\draw[arr] (IS) -- (CO);
+\draw[arr] (CO) -- node[lab,right]{\owl{imports} (SCOPRO, SCOME, SCOBE)} (SC);
+\end{tikzpicture}
+\caption{Hiérarchie d'importation de SCONTO-SVU (réduction transitive). Une flèche part du composant importateur. Dans SCONTO, SCOME importe SCOPRO et SCOBE importe SCOME.}
+\label{fig:arch-imports}
+\end{figure}
+
+Le Core ne contient aucune restriction OWL (les 131~classes reposent sur la hiérarchie et sur les domaines et portées des propriétés), tandis que les extensions Agent, AER, AHP, Forecast/MTS et ISA-95 portent respectivement 27, 11, 7, 9 et 10~restrictions (tableau~\ref{tab:stats}). Les restrictions d'ISA-95 s'appliquent à des classes du Core (section~\ref{sec:isa95}). DDMRP ne déclare aucune restriction : ses multiplicités conceptuelles sont portées par des annotations.
+
+\subsection{Vues externes : dépendances d'usage entre composants}
+\label{sec:onto-vues-externes}
+
+Les dépendances d'usage entre composants sont synthétisées, pour le Core et pour chacune des six extensions, par une vue intermodule (figures~\ref{fig:ext-core} à~\ref{fig:ext-isa95}) et par un tableau de liens \emph{uses} (annexe~\ref{app:vues-externes}). Chaque lien indique les modules et les classes source et cible, les relations concernées et leurs multiplicités conceptuelles. Les liens sont au nombre de 35 pour le Core, 12 pour Agent, 9 pour AER, 25 pour AHP, 36 pour Forecast/MTS, 31 pour DDMRP et 18 pour ISA-95, soit 166 au total.
+
+Le tableau~\ref{tab:xmatrix} compte, composant par composant, les associations dont une extrémité appartient à un autre composant. Il dénombre chaque association, tandis qu'un lien \emph{uses} regroupe les relations par couple de classes.
+
+\tabcap{Nombre d'associations reliant chaque extension aux autres composants}{tab:xmatrix}
+\input{_chapitres/ontologie/gen/t_xmatrix}
+
+Toutes les extensions se raccordent au Core, par un nombre d'associations allant de six (DDMRP) à vingt et une (Agent). AHP relie ses décisions au Core (critères fondés sur des indicateurs VSM et des métriques SCOR, alternatives représentant des machines), à Agent (décideur) et à AER (messages déclencheurs, réponses et messages produits). Forecast/MTS relie les prévisions et les recommandations au Core (produits, acteurs, ordres), à Agent et à AER. DDMRP relie ses articles tamponnés au Core, ses recommandations à Agent et à AER, et ses profils de demande, positions de flux et politiques à Forecast/MTS par six relations. ISA-95 comporte des relations d'alignement vers des classes du Core.
+
+\ontofigland{_chapitres/ontologie/figures/ext/uses_core.png}{Vue externe des dépendances d'usage : Core.}{fig:ext-core}
+\ontofigland{_chapitres/ontologie/figures/ext/uses_agent.png}{Vue externe des dépendances d'usage : Agent.}{fig:ext-agent}
+\ontofigland{_chapitres/ontologie/figures/ext/uses_aer.png}{Vue externe des dépendances d'usage : AER.}{fig:ext-aer}
+\ontofigland{_chapitres/ontologie/figures/ext/uses_ahp.png}{Vue externe des dépendances d'usage : AHP.}{fig:ext-ahp}
+\ontofigland{_chapitres/ontologie/figures/ext/uses_forecast.png}{Vue externe des dépendances d'usage : Forecast/MTS.}{fig:ext-forecast}
+\ontofigland{_chapitres/ontologie/figures/ext/uses_ddmrp.png}{Vue externe des dépendances d'usage : DDMRP.}{fig:ext-ddmrp}
+\ontofigland{_chapitres/ontologie/figures/ext/uses_isa95.png}{Vue externe des dépendances d'usage : ISA-95.}{fig:ext-isa95}
+
+\subsection{Articulation entre le noyau et les extensions}
+\label{sec:articulation}
+
+L'articulation entre le Core et les extensions obéit à une règle de séparation des responsabilités. Le Core formalise les objets métier et la chaîne de transformation des observations en performance ; il ne contient ni agent, ni message, ni décision multicritère, ni prévision, ni stock tampon. Chaque extension introduit ses propres classes et propriétés et se raccorde au Core par des propriétés dont le domaine ou la portée est une classe du Core ou d'un composant importé. Les extensions Agent, AER, AHP, Forecast/MTS et DDMRP n'énoncent aucun axiome portant sur une entité du Core : elles le complètent sans en redéfinir les classes. L'extension ISA-95 ajoute en revanche dix restrictions existentielles à des classes du Core afin de les aligner sur la hiérarchie ISA-95 (section~\ref{sec:isa95}).
+
+Les raccordements sont les suivants. L'extension Agent désigne les acteurs, équipements, machines, lieux de stockage, événements, indicateurs et micro-activités qu'un agent représente, observe ou exécute. L'extension AER relie les messages à ces agents et aux objets métier concernés (ordres de travail, micro-activités, machines, indicateurs, métriques). L'extension AHP formalise un problème de décision dont les critères peuvent s'appuyer sur des indicateurs VSM et des métriques SCOR du Core. L'extension Forecast/MTS représente les prévisions, les profils de stock et les politiques de stock pour des produits du Core. L'extension DDMRP spécialise ces concepts de stock autour de la notion de tampon. L'extension ISA-95 qualifie des équipements, des lieux de stockage et des systèmes d'information du Core par un niveau et un rôle de la hiérarchie ISA-95, sans introduire de niveau supplémentaire dans la chaîne d'unification SCOR-VSM.
+
+\subsection{Portée de l'organisation pour l'exploitation du modèle}
+
+Cette structuration maintient une continuité entre la description opérationnelle, les responsabilités décisionnelles, les échanges, les informations prévisionnelles et l'évaluation de la performance. Le noyau fournit les références communes qui rattachent ces représentations aux mêmes acteurs, ressources, activités et métriques ; les sous-ontologies spécialisées précisent les dimensions nécessaires à leur exploitation, sans confondre la connaissance représentée avec le traitement informatique qui la mobilise.
+
+La séparation des responsabilités permet d'identifier les composantes concernées par une évolution et les dépendances à examiner : compatibilité des concepts réutilisés, cohérence des axiomes et conservation des liens de traçabilité. La contribution de SCONTO-SVU réside dans cette articulation explicite entre le socle de référence, le noyau d'unification et les sous-ontologies spécialisées, qui prépare une exploitation coordonnée des connaissances pour la planification, l'évaluation et l'analyse dynamique de la chaîne logistique.
+
+\section{Conventions de représentation des vues}
+\label{sec:statuts}
+
+Les vues internes et externes suivent des conventions communes. Les classes extérieures au module représenté figurent hors de son cadre, avec leur module ou leur composant d'origine entre parenthèses. Lorsque deux noms de relation sont séparés par une barre oblique, le premier se lit de la source vers la cible et le second désigne la relation inverse. Les généralisations sont représentées par un triangle creux orienté vers la classe mère. Les multiplicités sont conceptuelles : elles précisent l'intention de modélisation et ne correspondent pas à des restrictions de cardinalité OWL. Une restriction existentielle (\texttt{someValuesFrom}) impose à chaque instance de la classe concernée au moins une valeur dans la classe cible.

@@ -1,0 +1,28 @@
+{\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}}
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Package A & \texttt{ISA95\allowbreak{}Equipment\allowbreak{}Model} & \texttt{has\allowbreak{}Corresponding\allowbreak{}Core\allowbreak{}Hierarchy} & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package B & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & \texttt{has\allowbreak{}ISA95\allowbreak{}Level} & \texttt{ISA95\allowbreak{}Hierarchy\allowbreak{}Level} & 0..* & 0..* \\
+Package B & \texttt{ISA95\allowbreak{}Hierarchy\allowbreak{}Level} & \texttt{is\allowbreak{}ISA95\allowbreak{}Level\allowbreak{}Of} & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package B & \texttt{Information\allowbreak{}System} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & \texttt{supports\allowbreak{}ISA95\allowbreak{}Level} & \texttt{ISA95\allowbreak{}Hierarchy\allowbreak{}Level} & 0..* & 0..* \\
+Package C & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & \texttt{has\allowbreak{}ISA95\allowbreak{}Role} & \texttt{ISA95\allowbreak{}Equipment\allowbreak{}Role} & 0..* & 0..* \\
+Package C & \texttt{ISA95\allowbreak{}Equipment\allowbreak{}Role} & \texttt{is\allowbreak{}ISA95\allowbreak{}Role\allowbreak{}Of} & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package C & \texttt{Information\allowbreak{}System} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & \texttt{supports\allowbreak{}ISA95\allowbreak{}Role} & \texttt{ISA95\allowbreak{}Equipment\allowbreak{}Role} & 0..* & 0..* \\
+Package E & \texttt{ISA95\allowbreak{}Aligned\allowbreak{}Equipment} & \texttt{aligns\allowbreak{}Equipment\allowbreak{}Element} & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package E & \texttt{ISA95\allowbreak{}Aligned\allowbreak{}Storage} & \texttt{aligns\allowbreak{}Storage\allowbreak{}Entity} & \texttt{Storage\allowbreak{}Entity} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{D)} & 0..* & 0..* \\
+Package E & \texttt{ISA95\allowbreak{}Aligned\allowbreak{}Information\allowbreak{}System} & \texttt{aligns\allowbreak{}Information\allowbreak{}System} & \texttt{Information\allowbreak{}System} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Package E & \texttt{ISA95\allowbreak{}Aligned\allowbreak{}Control\allowbreak{}Element} & \texttt{aligns\allowbreak{}Control\allowbreak{}Element} & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Vue complémentaire & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & \texttt{has\allowbreak{}ISA95\allowbreak{}Parent} & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+Vue complémentaire & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & \texttt{has\allowbreak{}ISA95\allowbreak{}Child} & \texttt{Equipment\allowbreak{}Element} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{C)} & 0..* & 0..* \\
+\end{longtable}
+}

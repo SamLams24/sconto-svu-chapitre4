@@ -1,0 +1,24 @@
+{\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.3\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+\textbf{Classe source} & \textbf{Type} & \textbf{Propriété} & \textbf{Classe ou type cible} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Classe source} & \textbf{Type} & \textbf{Propriété} & \textbf{Classe ou type cible} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{Demand\allowbreak{}Forecast} & $\exists$ & \texttt{forecast\allowbreak{}For\allowbreak{}Product} & \texttt{Product} \\
+\texttt{Demand\allowbreak{}Forecast} & $\exists$ & \texttt{has\allowbreak{}Forecast\allowbreak{}Period} & \texttt{Forecast\allowbreak{}Period} \\
+\texttt{Demand\allowbreak{}Forecast\allowbreak{}Model} & $\exists$ & \texttt{produces\allowbreak{}Forecast} & \texttt{Demand\allowbreak{}Forecast} \\
+\texttt{Inventory\allowbreak{}Alert} & $\exists$ & \texttt{has\allowbreak{}Inventory\allowbreak{}Alert\allowbreak{}Type} & \texttt{Inventory\allowbreak{}Alert\allowbreak{}Type} \\
+\texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & $\exists$ & \texttt{has\allowbreak{}Inventory\allowbreak{}Policy} & \texttt{Inventory\allowbreak{}Policy} \\
+\texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & $\exists$ & \texttt{stock\allowbreak{}Profile\allowbreak{}At\allowbreak{}Storage} & \texttt{Storage\allowbreak{}Entity} \\
+\texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & $\exists$ & \texttt{stock\allowbreak{}Profile\allowbreak{}For\allowbreak{}Product} & \texttt{Product} \\
+\texttt{Production\allowbreak{}Recommendation} & $\exists$ & \texttt{production\allowbreak{}Recommendation\allowbreak{}Based\allowbreak{}On\allowbreak{}Forecast} & \texttt{Demand\allowbreak{}Forecast} \\
+\texttt{Replenishment\allowbreak{}Recommendation} & $\exists$ & \texttt{recommendation\allowbreak{}Based\allowbreak{}On\allowbreak{}Stock\allowbreak{}Profile} & \texttt{Product\allowbreak{}Stock\allowbreak{}Profile} \\
+\end{longtable}
+}

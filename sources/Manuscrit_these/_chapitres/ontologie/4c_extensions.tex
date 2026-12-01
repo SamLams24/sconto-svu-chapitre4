@@ -1,0 +1,145 @@
+\section{Extensions de décision, de planification et d'alignement industriel}
+\label{sec:extensions-decision}
+
+Quatre extensions complètent le Core : AHP pour la décision multicritère, Forecast/MTS pour la prévision et la gestion des stocks, DDMRP pour le stock tampon et ISA-95 pour l'alignement sur la hiérarchie des équipements. AHP et Forecast/MTS s'appuient sur les extensions Agent et AER, présentées au chapitre~\ref{chap:archi-agents} ; DDMRP s'appuie en outre sur Forecast/MTS, tandis qu'ISA-95 n'importe que le Core.
+
+\subsection{L'extension AHP}
+\label{sec:ahp}
+
+\subsubsection{Objectif et périmètre}
+
+L'extension AHP (version~1.0.1) formalise une démarche de décision multicritère fondée sur le processus de hiérarchie analytique : un problème de décision, son objectif, ses critères, ses alternatives, les comparaisons par paires, les matrices, les poids, les scores, le classement et le contrôle de cohérence. Elle sépare la représentation des préférences de celle des mesures de fonctionnement : les indicateurs VSM et les métriques SCOR décrivent le système, les poids AHP expriment leur importance relative au regard des objectifs retenus. Elle importe AER, Agent et le Core. Elle comprend 38~classes, 58~propriétés d'objet, 19~propriétés de données, 23~individus et 7~restrictions.
+
+\subsubsection{Organisation modulaire}
+
+\tabcap{Extension AHP : packages, éléments représentés et effectifs (A : associations, G : généralisations, I : instanciations)}{tab:over-ahp}
+\input{_chapitres/ontologie/gen/t_over_AHP}
+
+\subsubsection{Problème de décision, critères et alternatives}
+
+\cn{AHPDecisionProblem} est la classe centrale. Elle est reliée à un objectif (\cn{hasDecisionGoal}, au moins un), à un contexte (\cn{hasDecisionContext}, au plus un), à un type de décision (\cn{hasDecisionType}), à des critères (\cn{hasCriterion}, au moins un), à des alternatives (\cn{hasAlternative}, au moins une) et à un résultat (\cn{hasDecisionResult}). Le résultat sélectionne une alternative (\cn{selectsAlternative}), peut en rejeter d'autres (\cn{rejectsAlternative}) et se justifie par une \cn{AHPDecisionJustification}. Les critères (\cn{AHPCriterion}) se décomposent en sous-critères (\cn{AHPSubCriterion}, par \cn{hasSubCriterion} et son inverse \cn{isSubCriterionOf}) et se classent dans des catégories (\cn{AHPCriterionCategory}), spécialisées en dix catégories alignées sur le vocabulaire de la performance : coût, temps, qualité, fiabilité, réactivité, agilité, actifs, capacité, risque et durabilité. Un critère peut s'appuyer sur un indicateur VSM ou une métrique SCOR du Core, et une alternative peut représenter une machine ou un équipement du Core, ce qui relie la décision aux objets observés. Huit types de décision sont distingués : allocation de ressources, sélection de machine, priorisation d'ordres de travail, replanification, équilibrage de charge, priorisation de maintenance, sélection de fournisseur et arbitrage de performance (figures~\ref{fig:v4-2} et~\ref{fig:v4-3}).
+
+\input{_chapitres/ontologie/gen/fig_4_2}
+\input{_chapitres/ontologie/gen/fig_4_3}
+
+\subsubsection{Comparaisons, matrices, poids, scores et cohérence}
+
+Une \cn{AHPPairwiseComparison} compare des critères, des sous-critères ou des alternatives selon une valeur de l'échelle fondamentale de Saaty~\citep{saaty1980analytic} (\cn{AHPPairwiseScaleValue}, de $1$ à $9$ ; cinq niveaux d'importance sont fournis comme individus). Les comparaisons sont rassemblées dans une \cn{AHPComparisonMatrix} (\cn{hasPairwiseComparison}, au moins une comparaison), à laquelle un \cn{AHPConsistencyCheck} est associé (\cn{hasConsistencyCheck}) ; une restriction impose qu'un contrôle porte un rapport de cohérence décimal (\cn{hasConsistencyRatio}). Les poids (\cn{AHPWeight}), regroupés en \cn{AHPWeightSet}, se rapportent à un critère ou à un sous-critère ; les scores locaux (\cn{AHPLocalScore}) et globaux (\cn{AHPGlobalScore}) se rapportent à une alternative ; le classement (\cn{AHPPriorityRanking}) ordonne les alternatives (figures~\ref{fig:v4-5} et~\ref{fig:v4-6}).
+
+\input{_chapitres/ontologie/gen/fig_4_5}
+\input{_chapitres/ontologie/gen/fig_4_6}
+
+\subsubsection{Contraintes et dépendances}
+
+L'extension déclare sept restrictions existentielles (tableau~\ref{tab:axioms-ahp}) : un problème de décision possède un objectif, un critère et une alternative ; un résultat sélectionne une alternative et est pris par un agent (\cn{decisionMadeByAgent}) ; une matrice contient au moins une comparaison ; un contrôle de cohérence porte un rapport de cohérence. Les relations vers les autres composants figurent au tableau~\ref{tab:rel-ahp} : vers le Core (indicateurs, métriques, machines, équipements), vers Agent (décideur, observation, trace d'exécution, enregistrement de performance) et vers AER (message déclencheur, réponse, message produit).
+
+\tabcap{Extension AHP : restrictions OWL}{tab:axioms-ahp}
+\input{_chapitres/ontologie/gen/t_axioms_AHP}
+
+\tabcap{Extension AHP : associations avec les classes d'autres composants (Ms, Mc : multiplicités conceptuelles à la source et à la cible)}{tab:rel-ahp}
+\input{_chapitres/ontologie/gen/t_rel_AHP}
+
+
+\subsection{L'extension Forecast/MTS}
+\label{sec:forecast}
+
+\subsubsection{Objectif et périmètre}
+
+L'extension Forecast/MTS (version~1.0.1) représente les connaissances relatives à la demande, à la prévision et aux politiques de production sur stock (\emph{Make-to-Stock}). Elle étend le Core et importe AER et Agent, ce qui situe la prévision dans un dispositif de pilotage : les informations prévisionnelles sont associées aux agents qui les produisent et aux messages qui les transportent. Sa représentation est distincte des algorithmes qui calculent les prévisions ou appliquent les décisions de planification. L'extension comprend 56~classes, 61~propriétés d'objet, 34~propriétés de données, 21~individus et 9~restrictions.
+
+\subsubsection{Organisation modulaire}
+
+\tabcap{Extension Forecast/MTS : packages, éléments représentés et effectifs (A : associations, G : généralisations, I : instanciations)}{tab:over-forecast}
+\input{_chapitres/ontologie/gen/t_over_Forecast}
+
+\subsubsection{Modèles, prévisions et patrons de demande}
+
+Un \cn{DemandForecastModel} utilise une méthode (\cn{ForecastingMethod}), est d'un type (\cn{ForecastModelType}) et produit une prévision (\cn{producesForecast}). Huit familles de modèles sont déclarées comme sous-classes de \cn{ForecastModelType} : \cn{MovingAverageModel}, \cn{ExponentialSmoothingModel}, \cn{ARIMAModel}, \cn{ProphetModel}, \cn{MachineLearningForecastModel}, \cn{BayesianForecastModel}, \cn{RuleBasedForecastModel} et \cn{HybridForecastModel}, avec un individu par famille. Un modèle peut s'appuyer sur des indicateurs VSM et des métriques SCOR du Core, être géré par un agent et se doter de métriques d'exactitude (\cn{ForecastAccuracyMetric}). Une \cn{DemandForecast} se rapporte à un produit, à un acteur et à une période (\cn{ForecastPeriod}), peut être comparée à la demande observée (\cn{ObservedDemand}), produire une erreur (\cn{ForecastError}) et faire l'objet de révisions (\cn{ForecastRevision}). Les profils de demande (\cn{DemandPattern}) sont typés par sept patrons : stable, saisonnier, tendanciel, intermittent, erratique, promotionnel et nouveau produit ; les \cn{DemandScenario} décrivent les variations prises en compte (figures~\ref{fig:v5-2} et~\ref{fig:v5-3}).
+
+\input{_chapitres/ontologie/gen/fig_5_2}
+\input{_chapitres/ontologie/gen/fig_5_3}
+
+\subsubsection{Profil de stock, politiques, seuils et position de stock}
+
+La classe \cn{ProductStockProfile} relie un produit et un lieu de stockage aux éléments de gestion des stocks : politique d'inventaire (\cn{hasInventoryPolicy}, au moins une), politique de production sur stock (\cn{hasMakeToStockPolicy}), politique de réapprovisionnement, cible de stock, stock de sécurité, point de commande, quantité économique, lot de réapprovisionnement et position de stock. Les politiques sont des sous-classes d'\cn{InventoryPolicy} : \cn{MakeToStockPolicy}, \cn{ReplenishmentPolicy}, \cn{SafetyStockPolicy}, \cn{ReorderPointPolicy} et \cn{ProductionSmoothingPolicy}. Les seuils et quantités sont \cn{StockTarget}, \cn{SafetyStock}, \cn{ReorderPoint}, \cn{EconomicOrderQuantity} et \cn{ReplenishmentLot}. La position de stock (\cn{InventoryPosition}) rassemble le stock disponible, réservé et projeté (\cn{AvailableStock}, \cn{ReservedStock}, \cn{ProjectedStock}). Le risque de rupture, les niveaux de service visés et les alertes de stock (rupture, stock bas, surstock, réapprovisionnement, écart de prévision, risque sur le niveau de service) complètent le modèle, ainsi que les recommandations de réapprovisionnement et de production, qui peuvent créer un ordre de travail et produire un message AER. Les figures~\ref{fig:v5-5}, \ref{fig:v5-6} et~\ref{fig:v5-8} présentent le profil de stock, les politiques et la position de stock.
+
+\input{_chapitres/ontologie/gen/fig_5_5}
+\input{_chapitres/ontologie/gen/fig_5_6}
+\input{_chapitres/ontologie/gen/fig_5_8}
+
+\subsubsection{Contraintes et dépendances}
+
+L'extension déclare neuf restrictions existentielles (tableau~\ref{tab:axioms-forecast}) : une prévision se rapporte à un produit et à une période, un modèle produit une prévision, un profil de stock se rapporte à un produit, à un lieu de stockage et à une politique d'inventaire, une alerte possède un type, et les recommandations s'appuient sur une prévision ou sur un profil de stock. Les relations vers le Core, Agent et AER figurent au tableau~\ref{tab:rel-forecast}.
+
+\tabcap{Extension Forecast/MTS : restrictions OWL}{tab:axioms-forecast}
+\input{_chapitres/ontologie/gen/t_axioms_Forecast}
+
+\tabcap{Extension Forecast/MTS : associations avec les classes d'autres composants (Ms, Mc : multiplicités conceptuelles à la source et à la cible)}{tab:rel-forecast}
+\input{_chapitres/ontologie/gen/t_rel_Forecast}
+
+
+\subsection{L'extension DDMRP}
+\label{sec:ddmrp}
+
+\subsubsection{Objectif et périmètre}
+
+L'extension DDMRP (version~1.0.0) formalise la gestion d'un stock tampon selon la méthode \emph{Demand Driven Material Requirements Planning}~\citep{ptak2016ddmrp}, fondée sur un article tamponné, un profil de buffer à trois zones, une demande moyenne journalière, une demande qualifiée, une position de flux nette et des recommandations d'ordre. Elle spécialise les concepts de stock de Forecast/MTS autour de la notion de tampon et importe, outre Forecast/MTS, les extensions AER et Agent ainsi que le Core. Elle comprend 21~classes, 37~propriétés d'objet et 5~individus ; les multiplicités de ses relations sont conceptuelles et portées par des annotations. Elle représente la structure des connaissances mobilisées par la planification, indépendamment de l'algorithme qui les exploite.
+
+\subsubsection{Organisation modulaire}
+
+\tabcap{Extension DDMRP : packages, éléments représentés et effectifs (A : associations, G : généralisations, I : instanciations)}{tab:over-ddmrp}
+\input{_chapitres/ontologie/gen/t_over_DDMRP}
+
+\subsubsection{Articles tamponnés, profils et zones}
+
+\cn{DDMRPBufferedItem} est la classe pivot : le profil de demande (\cn{demandForItem}), la demande qualifiée (\cn{qualifiedDemandForItem}), la demande moyenne journalière (\cn{aduForItem}), la position de flux nette (\cn{netFlowForItem}), l'approvisionnement ouvert (\cn{openSupplyForItem}), la recommandation (\cn{recommendationForItem}) et la pénétration du buffer (\cn{penetrationForItem}) se rapportent chacun à un article tamponné, avec la multiplicité conceptuelle $1$ côté article. Un article représente un produit du Core (\cn{representsProduct}), est tamponné en un lieu de stockage (\cn{bufferedAtStorage}) et possède un profil de buffer (\cn{hasBufferProfile}). Le profil (\cn{DDMRPBufferProfile}) comporte une zone rouge, une zone jaune et une zone verte (\cn{hasRedZone}, \cn{hasYellowZone}, \cn{hasGreenZone}, multiplicités conceptuelles $1$ vers $1$). Les points de découplage (\cn{DDMRPDecouplingPoint}) sont associés à un lieu de stockage (figures~\ref{fig:v6-2} et~\ref{fig:v6-3}).
+
+\input{_chapitres/ontologie/gen/fig_6_2}
+\input{_chapitres/ontologie/gen/fig_6_3}
+
+\subsubsection{Demande, position de flux nette et recommandations}
+
+Le profil de demande (\cn{DDMRPDemandProfile}) peut utiliser une prévision de Forecast/MTS (\cn{usesDemandForecast}). La demande moyenne journalière (\cn{AverageDailyUsage}) est calculée à partir de la demande observée de Forecast/MTS (\cn{computedFromObservedDemand}). La demande qualifiée (\cn{QualifiedDemand}) provient de commandes clientes du Core (\cn{qualifiedDemandFromCustomerOrder}) et est qualifiée par des pics de commande (\cn{OrderSpike}). La position de flux nette (\cn{NetFlowPosition}) inclut la demande qualifiée et l'approvisionnement ouvert (\cn{OpenSupply}) et s'appuie sur la position de stock de Forecast/MTS (\cn{usesInventoryPosition}). Une recommandation (\cn{DDMRPOrderRecommendation}) repose sur une position de flux nette, se rapporte à un article et à un profil de stock de Forecast/MTS, peut créer un ordre de travail du Core, est émise par un agent, peut produire un message AER et possède une priorité (\cn{DDMRPPriority}, trois individus : critique, haute, normale) fondée sur la pénétration du buffer (\cn{BufferPenetration}). Les ajustements dynamiques (\cn{DDMRPAdjustment}) agissent sur un profil de buffer et sont déclenchés par un événement brut, un scénario de demande ou une observation d'agent. Une politique (\cn{DDMRPPolicy}) étend une politique d'inventaire de Forecast/MTS et s'applique à des articles ; un moteur (\cn{DDMRPEngine}) est géré par un agent ; deux modes de planification sont fournis (DDMRP et hybride) (figures~\ref{fig:v6-4}, \ref{fig:v6-5} et~\ref{fig:v6-7}).
+
+\input{_chapitres/ontologie/gen/fig_6_4}
+\input{_chapitres/ontologie/gen/fig_6_5}
+\input{_chapitres/ontologie/gen/fig_6_7}
+
+\subsubsection{Dépendances avec les autres composants}
+
+{\RaggedRight L'extension est reliée à Forecast/MTS par six relations (\cn{usesDemandForecast}, \cn{computedFromObservedDemand}, \cn{usesInventoryPosition}, \cn{recommendationForStockProfile}, \cn{extendsInventoryPolicy} et \cn{triggeredByDemandScenario}), au Core par six relations, à Agent par trois et à AER par une (tableau~\ref{tab:xmatrix}). Le tableau~\ref{tab:rel-ddmrp} les détaille.\par}
+
+\tabcap{Extension DDMRP : associations avec les classes d'autres composants (Ms, Mc : multiplicités conceptuelles à la source et à la cible)}{tab:rel-ddmrp}
+\input{_chapitres/ontologie/gen/t_rel_DDMRP}
+
+
+\subsection{L'extension ISA-95}
+\label{sec:isa95}
+
+\subsubsection{Objectif et périmètre}
+
+L'extension ISA-95 (version~1.0.1) formalise le positionnement des équipements, des lieux de stockage et des systèmes d'information dans la hiérarchie fonctionnelle ISA-95. Elle fournit un alignement des niveaux auxquels se rapportent les responsabilités et les objets du modèle ; elle ne se substitue ni à la définition des agents, ni aux mécanismes de communication, et n'introduit pas de niveau supplémentaire dans la chaîne d'unification SCOR-VSM. Elle n'importe que le Core. Elle comprend 31~classes, 13~propriétés d'objet, 7~propriétés de données, 18~individus et 10~restrictions.
+
+\subsubsection{Organisation modulaire}
+
+\tabcap{Extension ISA-95 : packages, éléments représentés et effectifs (A : associations, G : généralisations, I : instanciations)}{tab:over-isa95}
+\input{_chapitres/ontologie/gen/t_over_ISA95}
+
+\subsubsection{Niveaux, rôles, classes de ressources et alignement}
+
+La racine \cn{ISA95ExtensionEntity} porte le modèle d'équipement \cn{ISA95EquipmentModel}, relié à la hiérarchie correspondante du Core (\cn{hasCorrespondingCoreHierarchy}). \cn{ISA95HierarchyLevel} est spécialisée en neuf niveaux : \cn{EnterpriseLevel}, \cn{SiteLevel}, \cn{AreaLevel}, \cn{WorkCenterLevel}, \cn{WorkUnitLevel}, \cn{EquipmentModuleLevel}, \cn{ControlModuleLevel}, \cn{StorageLevel} et \cn{InformationSystemLevel}. Les individus portent les numéros de niveau : entreprise (4), site, zone, centre de travail et stockage (3), unité de travail (2), module d'équipement (1), module de contrôle (0), systèmes d'information (3 et 4). Les rôles d'équipement (\cn{ISA95EquipmentRole}) suivent la même décomposition en neuf rôles. Un élément d'équipement du Core se voit attribuer un niveau (\cn{hasISA95Level}, inverse \cn{isISA95LevelOf}) et un rôle (\cn{hasISA95Role}) ; un système d'information supporte un niveau et un rôle (\cn{supportsISA95Level}, \cn{supportsISA95Role}). Les classes de ressources (\cn{ISA95PhysicalAsset} avec ses ressources de production, de stockage et de contrôle, et \cn{ISA95InformationResource}) et les classes d'alignement (\cn{ISA95AlignedEquipment}, \cn{ISA95AlignedStorage}, \cn{ISA95AlignedInformationSystem} et \cn{ISA95AlignedControlElement}) rattachent ces concepts aux entités du Core (\cn{alignsEquipmentElement}, \cn{alignsStorageEntity}, \cn{alignsInformationSystem}, \cn{alignsControlElement}). La parenté entre éléments d'équipement du Core est représentée par \cn{hasISA95Parent} et \cn{hasISA95Child}. Les champs de description (code et numéro de niveau, code de rôle, description, identifiant, fonction, capacité) sont portés par des propriétés de données (figures~\ref{fig:v7-2}, \ref{fig:v7-3}, \ref{fig:v7-5} et~\ref{fig:v7-6}).
+
+\input{_chapitres/ontologie/gen/fig_7_2}
+\input{_chapitres/ontologie/gen/fig_7_3}
+\input{_chapitres/ontologie/gen/fig_7_5}
+\input{_chapitres/ontologie/gen/fig_7_6}
+
+\subsubsection{Restrictions sur les classes du Core et alignement des systèmes d'information}
+
+ISA-95 est la seule extension dont les restrictions portent sur des classes du Core. Dix restrictions existentielles (tableau~\ref{tab:axioms-isa95}) imposent qu'une zone ait un niveau \cn{AreaLevel}, un site un niveau \cn{SiteLevel}, un centre de travail un niveau \cn{WorkCenterLevel}, une cellule de travail et un poste un niveau \cn{WorkUnitLevel}, une machine et un outillage un niveau \cn{EquipmentModuleLevel}, un capteur un niveau \cn{ControlModuleLevel}, un lieu de stockage un niveau \cn{StorageLevel} et un système d'information un niveau \cn{InformationSystemLevel}. L'alignement des systèmes ERP, MES, APS et WMS est en revanche indicatif : l'ERP supporte \og plutôt \fg{} les niveaux entreprise ou systèmes d'information, le MES les niveaux site, zone, centre de travail ou systèmes d'information, l'APS les niveaux entreprise, site ou systèmes d'information et le WMS les niveaux stockage ou systèmes d'information. La figure~\ref{fig:v7-6} représente ces correspondances.
+
+\tabcap{Extension ISA-95 : restrictions OWL portant sur des classes du Core}{tab:axioms-isa95}
+\input{_chapitres/ontologie/gen/t_axioms_ISA95}
+
+\tabcap{Extension ISA-95 : associations avec le Core (Ms, Mc : multiplicités conceptuelles à la source et à la cible)}{tab:rel-isa95}
+\input{_chapitres/ontologie/gen/t_rel_ISA95}

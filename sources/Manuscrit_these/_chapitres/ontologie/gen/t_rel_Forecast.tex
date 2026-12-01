@@ -1,0 +1,42 @@
+{\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}}
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Package B & \texttt{Demand\allowbreak{}Forecast\allowbreak{}Model} & \texttt{forecast\allowbreak{}Uses\allowbreak{}VSMIndicator} & \texttt{VSMIndicator} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{H)} & 0..* & 0..* \\
+Package B & \texttt{Demand\allowbreak{}Forecast\allowbreak{}Model} & \texttt{forecast\allowbreak{}Uses\allowbreak{}SCORMetric} & \texttt{SCORMetric} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{I)} & 0..* & 0..* \\
+Package B & \texttt{Demand\allowbreak{}Forecast\allowbreak{}Model} & \texttt{forecast\allowbreak{}Model\allowbreak{}Managed\allowbreak{}By\allowbreak{}Agent} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}For\allowbreak{}Product} & \texttt{Product} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 1..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}For\allowbreak{}Finished\allowbreak{}Product} & \texttt{Finished\allowbreak{}Product} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}For\allowbreak{}Actor} & \texttt{Supply\allowbreak{}Chain\allowbreak{}Actor} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{B)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}Computed\allowbreak{}By\allowbreak{}Agent} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}Based\allowbreak{}On\allowbreak{}Agent\allowbreak{}Observation} & \texttt{Agent\allowbreak{}Observation} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}Reported\allowbreak{}As\allowbreak{}Performance\allowbreak{}Record} & \texttt{Agent\allowbreak{}Performance\allowbreak{}Record} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}Triggers\allowbreak{}AERMessage} & \texttt{AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}Reported\allowbreak{}By\allowbreak{}Metric\allowbreak{}Report} & \texttt{Metric\allowbreak{}Report} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package C & \texttt{Demand\allowbreak{}Forecast} & \texttt{forecast\allowbreak{}Reported\allowbreak{}By\allowbreak{}Indicator\allowbreak{}Report} & \texttt{Indicator\allowbreak{}Report} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package E & \texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & \texttt{stock\allowbreak{}Profile\allowbreak{}For\allowbreak{}Product} & \texttt{Product} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 1..* \\
+Package E & \texttt{Product} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & \texttt{has\allowbreak{}Stock\allowbreak{}Profile} & \texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & 0..* & 0..* \\
+Package E & \texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & \texttt{stock\allowbreak{}Profile\allowbreak{}For\allowbreak{}Finished\allowbreak{}Product} & \texttt{Finished\allowbreak{}Product} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..* \\
+Package E & \texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & \texttt{stock\allowbreak{}Profile\allowbreak{}At\allowbreak{}Storage} & \texttt{Storage\allowbreak{}Entity} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{D)} & 0..* & 1..* \\
+Package E & \texttt{Product\allowbreak{}Stock\allowbreak{}Profile} & \texttt{stock\allowbreak{}Profile\allowbreak{}Monitored\allowbreak{}By\allowbreak{}Agent} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 0..* \\
+Package F & \texttt{Inventory\allowbreak{}Policy} & \texttt{stock\allowbreak{}Policy\allowbreak{}Impacts\allowbreak{}SCORMetric} & \texttt{SCORMetric} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{I)} & 0..* & 0..* \\
+Package F & \texttt{Inventory\allowbreak{}Policy} & \texttt{stock\allowbreak{}Policy\allowbreak{}Impacts\allowbreak{}Performance\allowbreak{}Attribute} & \texttt{SCORPerformance\allowbreak{}Attribute} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{I)} & 0..* & 0..* \\
+Package I & \texttt{Inventory\allowbreak{}Alert} & \texttt{inventory\allowbreak{}Alert\allowbreak{}Observed\allowbreak{}By\allowbreak{}Agent} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 0..* \\
+Package I & \texttt{Inventory\allowbreak{}Alert} & \texttt{inventory\allowbreak{}Alert\allowbreak{}Triggers\allowbreak{}AERMessage} & \texttt{AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+Package J & \texttt{Replenishment\allowbreak{}Recommendation} & \texttt{recommendation\allowbreak{}Related\allowbreak{}To\allowbreak{}Customer\allowbreak{}Order} & \texttt{Customer\allowbreak{}Order} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..* \\
+Package J & \texttt{Production\allowbreak{}Recommendation} & \texttt{recommendation\allowbreak{}Creates\allowbreak{}Work\allowbreak{}Order} & \texttt{Work\allowbreak{}Order} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..* \\
+Package J & \texttt{Replenishment\allowbreak{}Recommendation} & \texttt{recommendation\allowbreak{}Issued\allowbreak{}By\allowbreak{}Agent} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 0..* \\
+Package J & \texttt{Production\allowbreak{}Recommendation} & \texttt{production\allowbreak{}Recommendation\allowbreak{}Issued\allowbreak{}By} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 0..* \\
+Package J & \texttt{Replenishment\allowbreak{}Recommendation} & \texttt{replenishment\allowbreak{}Recommendation\allowbreak{}Produces} & \texttt{AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+Package J & \texttt{Production\allowbreak{}Recommendation} & \texttt{production\allowbreak{}Recommendation\allowbreak{}Produces} & \texttt{AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+\end{longtable}
+}

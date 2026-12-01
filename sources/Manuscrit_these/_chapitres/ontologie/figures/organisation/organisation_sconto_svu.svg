@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1218" viewBox="0 0 1536 1218" font-family="Cambria, Georgia, serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+<marker id="ab" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="20" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#0b6ce8"/></marker>
+<marker id="ar" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="20" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#ee1111"/></marker>
+<marker id="ag" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="20" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#0f9d0f"/></marker>
+</defs>
+<rect x="75" y="68" width="355" height="140" rx="7" fill="#fde0e0" stroke="#ee1111" stroke-width="2.6"/>
+<path d="M75,76 L75,46 Q75,40 81,40 L249,40 L271,76 L75,76 Z" fill="#fde0e0" stroke="#ee1111" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="167" y="66" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="252.5" y="112" font-size="31" fill="#111111" text-anchor="middle" font-weight="bold">Agent</text>
+<text x="252.5" y="145" font-size="25" fill="#262626" text-anchor="middle">Entités décisionnelles,</text>
+<text x="252.5" y="177" font-size="25" fill="#262626" text-anchor="middle">rôles, états, activités</text>
+<rect x="560" y="46" width="345" height="132" rx="7" fill="#e2f8df" stroke="#16a016" stroke-width="2.6"/>
+<path d="M560,54 L560,24 Q560,18 566,18 L734,18 L756,54 L560,54 Z" fill="#e2f8df" stroke="#16a016" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="652" y="44" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="732.5" y="90" font-size="31" fill="#111111" text-anchor="middle" font-weight="bold">Forecast/MTS</text>
+<text x="732.5" y="123" font-size="25" fill="#262626" text-anchor="middle">Prévision, demande,</text>
+<text x="732.5" y="155" font-size="25" fill="#262626" text-anchor="middle">politiques MTS</text>
+<rect x="1135" y="46" width="375" height="132" rx="7" fill="#d8f2ef" stroke="#00867d" stroke-width="2.6"/>
+<path d="M1135,54 L1135,24 Q1135,18 1141,18 L1309,18 L1331,54 L1135,54 Z" fill="#d8f2ef" stroke="#00867d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1227" y="44" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="1322.5" y="90" font-size="31" fill="#111111" text-anchor="middle" font-weight="bold">DDMRP</text>
+<text x="1322.5" y="123" font-size="25" fill="#262626" text-anchor="middle">Stock tampon, flux net,</text>
+<text x="1322.5" y="155" font-size="25" fill="#262626" text-anchor="middle">recommandations d'ordre</text>
+<rect x="75" y="328" width="355" height="162" rx="7" fill="#ecdcfb" stroke="#8a12e8" stroke-width="2.6"/>
+<path d="M75,336 L75,306 Q75,300 81,300 L249,300 L271,336 L75,336 Z" fill="#ecdcfb" stroke="#8a12e8" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="167" y="326" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="252.5" y="372" font-size="31" fill="#1a1464" text-anchor="middle" font-weight="bold">AER</text>
+<text x="252.5" y="405" font-size="25" fill="#262626" text-anchor="middle">Amendment-Execution-</text>
+<text x="252.5" y="437" font-size="25" fill="#262626" text-anchor="middle">Reporting / communication</text>
+<text x="252.5" y="469" font-size="25" fill="#262626" text-anchor="middle">inter-agents</text>
+<rect x="75" y="588" width="355" height="140" rx="7" fill="#fdf0d4" stroke="#f6a300" stroke-width="2.6"/>
+<path d="M75,596 L75,566 Q75,560 81,560 L249,560 L271,596 L75,596 Z" fill="#fdf0d4" stroke="#f6a300" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="167" y="586" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="252.5" y="632" font-size="31" fill="#0d1550" text-anchor="middle" font-weight="bold">AHP</text>
+<text x="252.5" y="665" font-size="25" fill="#262626" text-anchor="middle">Pondération multicritère</text>
+<text x="252.5" y="697" font-size="25" fill="#262626" text-anchor="middle">et aide à la décision</text>
+<rect x="600" y="328" width="402" height="154" rx="7" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6"/>
+<path d="M600,336 L600,306 Q600,300 606,300 L792,300 L814,336 L600,336 Z" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="701" y="326" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Core ontology »</text>
+<text x="801" y="372" font-size="31" fill="#0d1550" text-anchor="middle" font-weight="bold">SCONTO-SVU</text>
+<text x="801" y="405" font-size="25" fill="#262626" text-anchor="middle">Noyau sémantique d'unification</text>
+<text x="801" y="437" font-size="25" fill="#262626" text-anchor="middle">SCOR-VSM</text>
+<rect x="1170" y="328" width="340" height="136" rx="7" fill="#fde6d3" stroke="#f4770f" stroke-width="2.6"/>
+<path d="M1170,336 L1170,306 Q1170,300 1176,300 L1344,300 L1366,336 L1170,336 Z" fill="#fde6d3" stroke="#f4770f" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1262" y="326" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="1340" y="372" font-size="31" fill="#111111" text-anchor="middle" font-weight="bold">ISA-95</text>
+<text x="1340" y="405" font-size="25" fill="#262626" text-anchor="middle">Alignement des niveaux</text>
+<text x="1340" y="437" font-size="25" fill="#262626" text-anchor="middle">de pilotage et d'exécution</text>
+<rect x="132" y="790" width="1270" height="232" fill="#e8f3fc" stroke="#4a90d9" stroke-width="2.4" stroke-dasharray="12,7"/>
+<path d="M132,792 L132,754 Q132,748 138,748 L672,748 L696,792 Z" fill="#c9d6e0" stroke="#3d6e9e" stroke-width="2.4"/>
+<text x="150" y="780" font-size="30" fill="#0d1550" text-anchor="start" font-weight="bold">SCONTO</text>
+<rect x="212" y="846" width="292" height="128" rx="7" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6"/>
+<path d="M212,854 L212,824 Q212,818 218,818 L386,818 L408,854 L212,854 Z" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="304" y="844" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="358" y="890" font-size="31" fill="#111111" text-anchor="middle" font-weight="bold">SCOPRO</text>
+<text x="358" y="923" font-size="25" fill="#262626" text-anchor="middle">Processus et éléments</text>
+<text x="358" y="955" font-size="25" fill="#262626" text-anchor="middle">de processus</text>
+<rect x="617" y="846" width="294" height="128" rx="7" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6"/>
+<path d="M617,854 L617,824 Q617,818 623,818 L791,818 L813,854 L617,854 Z" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="709" y="844" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="764" y="890" font-size="31" fill="#111111" text-anchor="middle" font-weight="bold">SCOME</text>
+<text x="764" y="923" font-size="25" fill="#262626" text-anchor="middle">Métriques et attributs</text>
+<text x="764" y="955" font-size="25" fill="#262626" text-anchor="middle">de performance</text>
+<rect x="1022" y="846" width="320" height="128" rx="7" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6"/>
+<path d="M1022,854 L1022,824 Q1022,818 1028,818 L1196,818 L1218,854 L1022,854 Z" fill="#e3f0fd" stroke="#0b6ce8" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="1114" y="844" font-size="22" fill="#111111" text-anchor="middle" font-weight="bold">« Sub-ontology »</text>
+<text x="1182" y="890" font-size="31" fill="#111111" text-anchor="middle" font-weight="bold">SCOBE</text>
+<text x="1182" y="923" font-size="25" fill="#262626" text-anchor="middle">Évaluation et</text>
+<text x="1182" y="955" font-size="25" fill="#262626" text-anchor="middle">benchmarking</text>
+<path d="M430,165 L612,310" fill="none" stroke="#ee1111" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ar)"/>
+<text x="652" y="256" font-size="24" fill="#ee1111" text-anchor="middle">&lt;&lt;extends&gt;&gt;</text>
+<path d="M772,178 L786,298" fill="none" stroke="#ee1111" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ar)"/>
+<text x="866" y="254" font-size="24" fill="#ee1111" text-anchor="middle">&lt;&lt;extends&gt;&gt;</text>
+<path d="M1150,178 L992,316" fill="none" stroke="#ee1111" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ar)"/>
+<text x="996" y="214" font-size="24" fill="#ee1111" text-anchor="middle">&lt;&lt;extends&gt;&gt;</text>
+<path d="M430,398 L598,398" fill="none" stroke="#ee1111" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ar)"/>
+<text x="515" y="381" font-size="24" fill="#ee1111" text-anchor="middle">&lt;&lt;extends&gt;&gt;</text>
+<path d="M430,604 L610,482" fill="none" stroke="#ee1111" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ar)"/>
+<text x="466" y="522" font-size="24" fill="#ee1111" text-anchor="middle">&lt;&lt;extends&gt;&gt;</text>
+<path d="M1170,400 L1005,400" fill="none" stroke="#ee1111" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ar)"/>
+<text x="1088" y="383" font-size="24" fill="#ee1111" text-anchor="middle">&lt;&lt;extends&gt;&gt;</text>
+<path d="M560,98 L433,112" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="496" y="82" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M575,178 L390,312" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="505" y="292" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M235,298 L216,212" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="300" y="262" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M1135,98 L908,98" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="1021" y="80" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M250,558 L250,494" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="308" y="534" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M75,650 L32,650 L32,126 L72,126" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="110" y="262" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M617,895 L508,895" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="560" y="880" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M1022,895 L915,895" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="968" y="880" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M1070,976 Q790,1050 508,976" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="790" y="1003" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<path d="M655,482 L425,816" fill="none" stroke="#0b6ce8" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ab)"/>
+<text x="650" y="662" font-size="24" fill="#0b6ce8" text-anchor="middle">&lt;&lt;owl:imports&gt;&gt;</text>
+<path d="M800,482 L800,814" fill="none" stroke="#0b6ce8" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ab)"/>
+<text x="893" y="628" font-size="24" fill="#0b6ce8" text-anchor="middle">&lt;&lt;owl:imports&gt;&gt;</text>
+<path d="M945,482 L1150,814" fill="none" stroke="#0b6ce8" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ab)"/>
+<text x="1192" y="700" font-size="24" fill="#0b6ce8" text-anchor="middle">&lt;&lt;owl:imports&gt;&gt;</text>
+<rect x="32" y="1068" width="1470" height="136" rx="6" fill="#f3f7fb" stroke="#5a7fa8" stroke-width="2.4"/>
+<rect x="32" y="1038" width="362" height="40" rx="5" fill="#c9d6e0" stroke="#5a7fa8" stroke-width="2.4"/>
+<text x="62" y="1068" font-size="29" fill="#0d1550" text-anchor="start" font-weight="bold">Légende</text>
+<line x1="528" y1="1084" x2="528" y2="1188" stroke="#5a7fa8" stroke-width="2"/>
+<line x1="1020" y1="1084" x2="1020" y2="1188" stroke="#5a7fa8" stroke-width="2"/>
+<path d="M135,1108 L403,1108" fill="none" stroke="#0b6ce8" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ab)"/>
+<text x="269" y="1148" font-size="24" fill="#0b6ce8" text-anchor="middle">&lt;&lt;owl:imports&gt;&gt;</text>
+<text x="280" y="1184" font-size="24" fill="#262626" text-anchor="middle">importation des sous-ontologies de SCONTO</text>
+<path d="M650,1108 L918,1108" fill="none" stroke="#ee1111" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ar)"/>
+<text x="784" y="1148" font-size="24" fill="#ee1111" text-anchor="middle">&lt;&lt;extends&gt;&gt;</text>
+<text x="774" y="1184" font-size="24" fill="#262626" text-anchor="middle">extension ontologique spécialisée du noyau</text>
+<path d="M1140,1108 L1408,1108" fill="none" stroke="#0f9d0f" stroke-width="2.8" stroke-dasharray="14,9" marker-end="url(#ag)"/>
+<text x="1274" y="1148" font-size="24" fill="#0f9d0f" text-anchor="middle">&lt;&lt;uses&gt;&gt;</text>
+<text x="1262" y="1184" font-size="24" fill="#262626" text-anchor="middle">utilisation d'une ontologie existante</text>
+</svg>

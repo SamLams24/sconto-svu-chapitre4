@@ -1,0 +1,324 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="ISA-95 - Package B">
+    <mxGraphModel page="1" pageWidth="5200" pageHeight="4050" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="module" parent="1" vertex="1" value="Package B · ISA-95 Hierarchy Levels" style="rounded=0;html=1;verticalAlign=top;spacingTop=18;fontSize=27;fontStyle=1;fillColor=#edf3fa;strokeColor=#7188a4;">
+          <mxGeometry x="950" y="350" width="2800" height="2700" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_HL" parent="module" vertex="1" value="&lt;b&gt;ISA95HierarchyLevel&lt;/b&gt;&lt;hr/&gt;+ hasISA95LevelCode : string&lt;br&gt;+ hasISA95LevelNumber : integer" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;">
+          <mxGeometry x="850" y="300" width="850" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_EXT" parent="1" vertex="1" value="ISA95ExtensionEntity&lt;br&gt;(Package A)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="2100" y="100" width="600" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c_EE" parent="1" vertex="1" value="EquipmentElement&lt;br&gt;(Core · Module C)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="30" y="650" width="600" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="c_IS" parent="1" vertex="1" value="InformationSystem&lt;br&gt;(Core · Module C)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;">
+          <mxGeometry x="4200" y="650" width="600" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_HL" parent="1" edge="1" source="cls_HL" target="cls_EXT" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.23529411764705882;exitY=0.0;exitPerimeter=0;entryX=0.5;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2000" y="530" />
+              <mxPoint x="1050" y="530" />
+              <mxPoint x="1050" y="280" />
+              <mxPoint x="2400" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_hasLevel" parent="1" edge="1" source="c_EE" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.2777777777777778;exitPerimeter=0;entryX=0.0;entryY=0.20833333333333334;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_0" parent="1" vertex="1" value="hasISA95Level" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1052.2" y="642" width="195.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_1" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="630.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_2" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1720.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_isLevelOf" parent="1" edge="1" source="cls_HL" target="c_EE" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.7083333333333334;exitPerimeter=0;entryX=1.0;entryY=0.7222222222222222;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="820" />
+              <mxPoint x="1150" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_3" parent="1" vertex="1" value="isISA95LevelOf" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1045.6" y="827" width="208.79999999999998" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_4" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="1720.0" y="827" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_5" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="630.0" y="787" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_supLevel" parent="1" edge="1" source="c_IS" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.20833333333333334;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_6" parent="1" vertex="1" value="supportsISA95Level" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3219.2" y="642" width="261.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_7" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="4120.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="label_8" parent="1" vertex="1" value="0..*" style="text;html=1;align=center;verticalAlign=middle;fontSize=21;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="2650.0" y="707" width="80" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_Ent" parent="module" vertex="1" value="EnterpriseLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="900" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_Ent" parent="1" edge="1" source="cls_L_Ent" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="1295" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_L4" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;EnterpriseLevel_4&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 4&lt;br/&gt;hasISA95LevelNumber = 4" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="30" y="1250" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_L4" parent="1" edge="1" source="i_L4" target="cls_L_Ent" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.25;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_9" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="1242" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_Site" parent="module" vertex="1" value="SiteLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="1250" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_Site" parent="1" edge="1" source="cls_L_Site" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="1645" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_S3" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;SiteLevel_3&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 3&lt;br/&gt;hasISA95LevelNumber = 3" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="30" y="1600" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_S3" parent="1" edge="1" source="i_S3" target="cls_L_Site" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.25;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_10" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="1592" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_Area" parent="module" vertex="1" value="AreaLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="1600" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_Area" parent="1" edge="1" source="cls_L_Area" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="1995" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_A3" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;AreaLevel_3&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 3&lt;br/&gt;hasISA95LevelNumber = 3" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="30" y="1950" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_A3" parent="1" edge="1" source="i_A3" target="cls_L_Area" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.25;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_11" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="1942" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_WC" parent="module" vertex="1" value="WorkCenterLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="1950" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_WC" parent="1" edge="1" source="cls_L_WC" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="2345" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_WC3" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;WorkCenterLevel_3&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 3&lt;br/&gt;hasISA95LevelNumber = 3" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="30" y="2300" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_WC3" parent="1" edge="1" source="i_WC3" target="cls_L_WC" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.25;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_12" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="2292" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_WU" parent="module" vertex="1" value="WorkUnitLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="150" y="2300" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_WU" parent="1" edge="1" source="cls_L_WU" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.29411764705882354;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1850" y="2695" />
+              <mxPoint x="1850" y="1050" />
+              <mxPoint x="2050" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_WU2" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;WorkUnitLevel_2&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 2&lt;br/&gt;hasISA95LevelNumber = 2" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="30" y="2650" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_WU2" parent="1" edge="1" source="i_WU2" target="cls_L_WU" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=1.0;exitY=0.25;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_13" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="925.2" y="2642" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_EM" parent="module" vertex="1" value="EquipmentModuleLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="900" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_EM" parent="1" edge="1" source="cls_L_EM" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="1295" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_EM1" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;EquipmentModuleLevel_1&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 1&lt;br/&gt;hasISA95LevelNumber = 1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="3900" y="1250" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_EM1" parent="1" edge="1" source="i_EM1" target="cls_L_EM" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.25;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_14" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="1242" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_CM" parent="module" vertex="1" value="ControlModuleLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="1250" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_CM" parent="1" edge="1" source="cls_L_CM" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="1645" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_CM0" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;ControlModuleLevel_0&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 0&lt;br/&gt;hasISA95LevelNumber = 0" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="3900" y="1600" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_CM0" parent="1" edge="1" source="i_CM0" target="cls_L_CM" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.25;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_15" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="1592" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_St" parent="module" vertex="1" value="StorageLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="1600" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_St" parent="1" edge="1" source="cls_L_St" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="1995" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_St3" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;StorageLevel_3&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 3&lt;br/&gt;hasISA95LevelNumber = 3" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="3900" y="1950" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_St3" parent="1" edge="1" source="i_St3" target="cls_L_St" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.25;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_16" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="1942" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_L_IS" parent="module" vertex="1" value="InformationSystemLevel" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#fff;strokeColor=#7188a4;">
+          <mxGeometry x="1900" y="1950" width="650" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="inh_cls_L_IS" parent="1" edge="1" source="cls_L_IS" target="cls_HL" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=block;endFill=0;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.7058823529411765;entryY=1.0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2750" y="2345" />
+              <mxPoint x="2750" y="1050" />
+              <mxPoint x="2400" y="1050" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i_IS34" parent="1" vertex="1" value="&lt;b&gt;&lt;u&gt;InformationSystemLevel_3_4&lt;/u&gt;&lt;/b&gt;&lt;hr/&gt;hasISA95LevelCode = Level 3/4" style="rounded=0;whiteSpace=wrap;html=1;fontSize=23;fontStyle=0;fillColor=#f5f5f5;strokeColor=#7188a4;verticalAlign=top;spacingTop=15;" tooltip="Generic ISA-95 Individuals">
+          <mxGeometry x="3900" y="2300" width="850" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="type_i_IS34" parent="1" edge="1" source="i_IS34" target="cls_L_IS" value="" style="edgeStyle=none;html=1;rounded=0;strokeColor=#46566a;endArrow=open;endFill=0;exitX=0.0;exitY=0.25;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label_17" parent="1" vertex="1" value="rdf:type" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fillColor=#ffffff;strokeColor=none;">
+          <mxGeometry x="3635.2" y="2292" width="129.6" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="note_19" parent="1" vertex="1" value="core:Site ⊑ ∃ hasISA95Level.SiteLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3230" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_20" parent="1" vertex="1" value="core:Area ⊑ ∃ hasISA95Level.AreaLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3330" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_21" parent="1" vertex="1" value="core:WorkCenter ⊑ ∃ hasISA95Level.WorkCenterLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3430" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_22" parent="1" vertex="1" value="core:WorkCell ⊑ ∃ hasISA95Level.WorkUnitLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3530" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_23" parent="1" vertex="1" value="core:Workstation ⊑ ∃ hasISA95Level.WorkUnitLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3630" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_24" parent="1" vertex="1" value="core:Machine ⊑ ∃ hasISA95Level.EquipmentModuleLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="2700" y="3230" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_25" parent="1" vertex="1" value="core:Tooling ⊑ ∃ hasISA95Level.EquipmentModuleLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="2700" y="3330" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_26" parent="1" vertex="1" value="core:Sensor ⊑ ∃ hasISA95Level.ControlModuleLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="2700" y="3430" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_27" parent="1" vertex="1" value="core:StorageEntity ⊑ ∃ hasISA95Level.StorageLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="2700" y="3530" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_28" parent="1" vertex="1" value="core:InformationSystem ⊑ ∃ supportsISA95Level.InformationSystemLevel" style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="2700" y="3630" width="2400" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_29" parent="1" vertex="1" value="Les niveaux sont des classes d’alignement ISA-95. Les individus soulignés appartiennent au groupe Generic ISA-95 Individuals." style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3790" width="5000" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="note_30" parent="1" vertex="1" value="Cardinalités des associations : synthèse intermodules. Généralisation et rdf:type : sans cardinalité numérique." style="text;html=1;align=center;verticalAlign=middle;fontSize=23;fillColor=none;strokeColor=none;">
+          <mxGeometry x="100" y="3850" width="5000" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

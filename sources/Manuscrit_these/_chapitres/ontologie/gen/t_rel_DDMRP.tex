@@ -1,0 +1,31 @@
+{\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.04\linewidth}}
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Vue} & \textbf{Source} & \textbf{Relation} & \textbf{Cible} & \textbf{Ms} & \textbf{Mc} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Package B & \texttt{DDMRPBuffered\allowbreak{}Item} & \texttt{represents\allowbreak{}Product} & \texttt{Product} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 1 \\
+Package B & \texttt{DDMRPBuffered\allowbreak{}Item} & \texttt{buffered\allowbreak{}At\allowbreak{}Storage} & \texttt{Storage\allowbreak{}Entity} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{D)} & 0..* & 1 \\
+Package B & \texttt{DDMRPDecoupling\allowbreak{}Point} & \texttt{decoupling\allowbreak{}Point\allowbreak{}At\allowbreak{}Storage} & \texttt{Storage\allowbreak{}Entity} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{D)} & 0..* & 1 \\
+Package D & \texttt{DDMRPDemand\allowbreak{}Profile} & \texttt{uses\allowbreak{}Demand\allowbreak{}Forecast} & \texttt{Demand\allowbreak{}Forecast} \texttt{(Forecast/\allowbreak{}MTS} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{C)} & 0..* & 0..1 \\
+Package D & \texttt{Average\allowbreak{}Daily\allowbreak{}Usage} & \texttt{computed\allowbreak{}From\allowbreak{}Observed\allowbreak{}Demand} & \texttt{Observed\allowbreak{}Demand} \texttt{(Forecast/\allowbreak{}MTS} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{C)} & 0..* & 1..* \\
+Package D & \texttt{Qualified\allowbreak{}Demand} & \texttt{qualified\allowbreak{}Demand\allowbreak{}From\allowbreak{}Customer\allowbreak{}Order} & \texttt{Customer\allowbreak{}Order} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..* \\
+Package E & \texttt{Net\allowbreak{}Flow\allowbreak{}Position} & \texttt{uses\allowbreak{}Inventory\allowbreak{}Position} & \texttt{Inventory\allowbreak{}Position} \texttt{(Forecast/\allowbreak{}MTS} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{H)} & 0..* & 1 \\
+Package F & \texttt{DDMRPAdjustment} & \texttt{triggered\allowbreak{}By\allowbreak{}Raw\allowbreak{}Event} & \texttt{Raw\allowbreak{}Event} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{G)} & 0..* & 0..* \\
+Package F & \texttt{DDMRPAdjustment} & \texttt{triggered\allowbreak{}By\allowbreak{}Demand\allowbreak{}Scenario} & \texttt{Demand\allowbreak{}Scenario} \texttt{(Forecast/\allowbreak{}MTS} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{D)} & 0..* & 0..* \\
+Package F & \texttt{DDMRPAdjustment} & \texttt{based\allowbreak{}On\allowbreak{}Agent\allowbreak{}Observation} & \texttt{Agent\allowbreak{}Observation} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 0..* \\
+Package G & \texttt{DDMRPOrder\allowbreak{}Recommendation} & \texttt{recommendation\allowbreak{}For\allowbreak{}Stock\allowbreak{}Profile} & \texttt{Product\allowbreak{}Stock\allowbreak{}Profile} \texttt{(Forecast/\allowbreak{}MTS} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{E)} & 0..* & 1 \\
+Package G & \texttt{DDMRPOrder\allowbreak{}Recommendation} & \texttt{creates\allowbreak{}Work\allowbreak{}Order} & \texttt{Work\allowbreak{}Order} \texttt{(Core} \texttt{\textperiodcentered{}} \texttt{Module} \texttt{F)} & 0..* & 0..1 \\
+Package G & \texttt{DDMRPOrder\allowbreak{}Recommendation} & \texttt{issued\allowbreak{}By\allowbreak{}Agent} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 1 \\
+Package G & \texttt{DDMRPOrder\allowbreak{}Recommendation} & \texttt{produces\allowbreak{}AERMessage} & \texttt{AERMessage} \texttt{(AER} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{A)} & 0..* & 0..* \\
+Package H & \texttt{DDMRPPolicy} & \texttt{extends\allowbreak{}Inventory\allowbreak{}Policy} & \texttt{Inventory\allowbreak{}Policy} \texttt{(Forecast/\allowbreak{}MTS} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{F)} & 0..* & 1 \\
+Package H & \texttt{DDMRPEngine} & \texttt{engine\allowbreak{}Managed\allowbreak{}By\allowbreak{}Agent} & \texttt{Holon\allowbreak{}Agent} \texttt{(Agent} \texttt{\textperiodcentered{}} \texttt{Package} \texttt{B)} & 0..* & 1 \\
+\end{longtable}
+}

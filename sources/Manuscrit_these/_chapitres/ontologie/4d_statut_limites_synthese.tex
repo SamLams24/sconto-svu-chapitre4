@@ -1,0 +1,37 @@
+\section{Synthèse et apport de la formalisation ontologique}
+\label{sec:onto-synthese}
+Ce chapitre a présenté la formalisation ontologique du SVU Framework : un noyau, le Core, complété par les extensions de décision, de planification et d'alignement industriel (AHP, Forecast/MTS, DDMRP et ISA-95), auxquelles s'ajoutent les extensions multi-agents Agent et AER présentées au chapitre~\ref{chap:archi-agents}.
+
+SCONTO-SVU représente conjointement les couches du cadre, les acteurs de la chaîne, les entités opérationnelles, les événements bruts, les indicateurs VSM, les processus SCOR ainsi que les règles de normalisation, de correspondance et d'agrégation, dans une structure sémantique interrogeable et réutilisable. Son principal apport est de concilier généricité et contextualisation. La généricité repose sur des classes communes, telles que \cn{SupplyChainActor}, \cn{EquipmentElement}, \cn{StorageEntity}, \cn{VSMIndicator}, \cn{MicroActivity}, \cn{SCORLevel3Process}, \cn{SCORMetric} et \cn{AggregationRule}. La contextualisation est assurée par les instances propres à chaque application : acteurs, équipements, produits, ordres, périodes d'observation, règles de correspondance et périmètres d'agrégation.
+
+Chaque organisation peut ainsi instancier une structure stable selon son secteur, ses ressources et ses processus. Les données des différents acteurs restent distinguées, les équipements et les lieux de stockage sont représentés explicitement, chaque indicateur est contextualisé et les micro-activités locales sont reliées aux processus SCOR de niveau~3 sans créer de niveau~4 universel. Le tableau~\ref{tab:dimensions_sconto_svu} récapitule les dimensions formalisées.
+
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Dimensions formalisées et apports de SCONTO-SVU}
+\label{tab:dimensions_sconto_svu}
+\begin{tabularx}{\textwidth}{|M{4.5cm}|C|}
+\hline
+\textbf{Dimension formalisée} & \textbf{Apport de SCONTO-SVU} \\
+\hline
+Architecture et acteurs & Représenter les couches du SVU Framework et les différents acteurs de la chaîne logistique \\
+\hline
+Contexte opérationnel & Décrire les équipements, ressources, systèmes d’information, produits, ordres et lieux de stockage \\
+\hline
+Observations VSM & Formaliser les événements bruts, les indicateurs et leurs contextes d’observation \\
+\hline
+Unification SCOR-VSM & Relier les micro-activités aux processus et métriques SCOR de niveau 3 \\
+\hline
+Règles et traçabilité & Expliciter les règles de normalisation, de mapping et d’agrégation, tout en conservant l’origine des résultats \\
+\hline
+\end{tabularx}
+\end{table}
+
+\noindent Cette formalisation assure le passage d'un cadre conceptuel à un modèle sémantique capable de soutenir l'évaluation de la performance et la traçabilité entre le terrain et SCOR. Elle décrit les entités, les relations et les règles du système. Leur exploitation dans un environnement dynamique suppose de représenter les entités décisionnelles, leurs comportements, leurs interactions et leurs mécanismes de communication : le chapitre suivant présente l'architecture multi-agents retenue à cette fin, ainsi que les extensions Agent et AER qui la formalisent.
